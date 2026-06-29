@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brand palette — Privra</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, "Segoe UI", Inter, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html[data-theme="dark"] body { background: #0a0a0a; color: #f5f5f5; }
+    html[data-theme="light"] body { background: #f5f5f5; color: #0a0a0a; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(12px);
+      background: color-mix(in oklch, currentColor 6%, transparent);
+      border-bottom: 1px solid color-mix(in oklch, currentColor 12%, transparent);
+      padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .topbar h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+    .topbar .hint { font-size: 13px; opacity: 0.6; margin: 4px 0 0; }
+    .topbar .toggle {
+      border: 1px solid color-mix(in oklch, currentColor 18%, transparent);
+      background: transparent; color: inherit;
+      padding: 6px 12px; border-radius: 8px; font-size: 13px;
+      cursor: pointer; font-family: inherit;
+    }
+    .topbar .toggle:hover { background: color-mix(in oklch, currentColor 6%, transparent); }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 24px 80px; display: grid; gap: 40px; }
+
+    .palette {
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.18);
+      background: var(--bg); color: var(--fg);
+      transition: background 200ms ease, color 200ms ease;
+    }
+    .palette-header {
+      padding: 20px 24px 12px;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .palette-number {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-weight: 600; font-size: 13px; margin-right: 12px; flex-shrink: 0;
+    }
+    .palette-name { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+    .palette-vibe { font-size: 13px; opacity: 0.66; margin: 4px 0 0; font-variant: all-small-caps; letter-spacing: 0.04em; }
+
+    .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--border); }
+    .swatch { aspect-ratio: 2 / 1; position: relative; }
+    .swatch-label {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 6px 8px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10px;
+      background: rgba(0,0,0,0.35); color: #fff; text-align: center; letter-spacing: 0.02em;
+    }
+
+    .ui { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 720px) { .ui { grid-template-columns: 1fr; } }
+
+    .headline { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 6px; }
+    .body { font-size: 14px; line-height: 1.55; margin: 0 0 16px; opacity: 0.88; }
+    .muted { font-size: 12px; opacity: 0.62; margin: 0; }
+
+    .buttons { display: flex; gap: 8px; margin-bottom: 20px; }
+    .btn {
+      font-family: inherit; font-size: 13px; font-weight: 500;
+      padding: 8px 14px; border-radius: var(--radius, 8px);
+      border: 1px solid transparent; cursor: pointer;
+      transition: opacity 150ms ease;
+    }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-secondary { background: transparent; color: var(--fg); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--muted); }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius, 12px); padding: 16px; color: var(--card-fg);
+    }
+    .card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.66; margin: 0 0 6px; }
+    .card-value { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; font-size: 24px; font-weight: 600; margin: 0; }
+    .card-sub { font-size: 12px; opacity: 0.66; margin: 4px 0 0; }
+
+    .score-ring {
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 3px solid var(--primary); display: inline-flex;
+      align-items: center; justify-content: center; margin-bottom: 8px;
+    }
+    .score-ring span { font-family: ui-monospace, monospace; font-size: 14px; font-weight: 700; }
+
+    .contrast {
+      padding: 14px 24px; border-top: 1px solid var(--border);
+      background: var(--card); color: var(--muted-fg);
+      font-size: 12px; display: flex; gap: 20px; flex-wrap: wrap;
+    }
+    .contrast span::before { content: "✓ "; color: #10b981; font-weight: 700; }
+
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 500;
+      padding: 2px 8px; border-radius: 999px;
+      background: color-mix(in oklch, var(--primary) 15%, transparent);
+      color: var(--primary);
+    }
+
+    .footer-cta { text-align: center; padding: 24px; opacity: 0.72; font-size: 14px; }
+    .footer-cta code {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      background: color-mix(in oklch, currentColor 10%, transparent);
+      padding: 2px 6px; border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>Brand palette — Privra</h1>
+      <p class="hint">AI Privacy OS for macOS · infra/data · ai/tech · warm · technical</p>
+    </div>
+    <button class="toggle" id="theme-toggle">Switch to Light</button>
+  </div>
+
+  <div class="container">
+
+    <!-- ═══════════════════════════════════════ PALETTE 1: AMBER MONITOR ═══════ -->
+    <article class="palette"
+      data-dark="--bg: oklch(0.14 0.01 70); --fg: oklch(0.96 0.01 70); --card: oklch(0.19 0.015 70); --card-fg: oklch(0.96 0.01 70); --primary: oklch(0.78 0.15 70); --primary-fg: oklch(0.10 0 0); --muted: oklch(0.21 0.015 70); --muted-fg: oklch(0.66 0.01 70); --border: oklch(0.27 0.015 70); --ring: oklch(0.78 0.15 70); --input: oklch(0.19 0.015 70); --radius: 8px;"
+      data-light="--bg: oklch(0.98 0.005 70); --fg: oklch(0.18 0.01 70); --card: oklch(1.00 0 0); --card-fg: oklch(0.18 0.01 70); --primary: oklch(0.46 0.15 70); --primary-fg: oklch(0.98 0 0); --muted: oklch(0.95 0.005 70); --muted-fg: oklch(0.48 0.01 70); --border: oklch(0.90 0.01 70); --ring: oklch(0.46 0.15 70); --input: oklch(0.96 0.005 70); --radius: 8px;"
+      style="--bg: oklch(0.14 0.01 70); --fg: oklch(0.96 0.01 70); --card: oklch(0.19 0.015 70); --card-fg: oklch(0.96 0.01 70); --primary: oklch(0.78 0.15 70); --primary-fg: oklch(0.10 0 0); --muted: oklch(0.21 0.015 70); --muted-fg: oklch(0.66 0.01 70); --border: oklch(0.27 0.015 70); --ring: oklch(0.78 0.15 70); --input: oklch(0.19 0.015 70); --radius: 8px;">
+
+      <header class="palette-header">
+        <div>
+          <h2 class="palette-name"><span class="palette-number">1</span>Amber Monitor</h2>
+          <p class="palette-vibe">infra · observability · warm · serious — curated</p>
+        </div>
+      </header>
+
+      <div class="swatches">
+        <div class="swatch" style="background: #110F0A;"><span class="swatch-label">#110F0A</span></div>
+        <div class="swatch" style="background: #1A1711;"><span class="swatch-label">#1A1711</span></div>
+        <div class="swatch" style="background: #D9A452;"><span class="swatch-label">#D9A452</span></div>
+        <div class="swatch" style="background: #E8C389;"><span class="swatch-label">#E8C389</span></div>
+        <div class="swatch" style="background: #F3F1ED;"><span class="swatch-label">#F3F1ED</span></div>
+      </div>
+
+      <div class="ui">
+        <div>
+          <p class="muted" style="margin-bottom: 4px;">Privacy score</p>
+          <div class="score-ring"><span>92</span></div>
+          <h3 class="headline" style="font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums;">92 / 100</h3>
+          <p class="muted">14 apps monitored · <span class="badge">Secure</span></p>
+          <div class="buttons" style="margin-top: 16px;">
+            <button class="btn btn-primary">Run scan</button>
+            <button class="btn btn-secondary">View report</button>
+          </div>
+        </div>
+        <div class="card">
+          <p class="card-label">Highest risk app</p>
+          <p class="card-value" style="font-size: 16px;">Zoom.app</p>
+          <p class="card-sub">Camera + Microphone · risk score 38</p>
+        </div>
+      </div>
+
+      <div class="contrast">
+        <span>Body 12.4:1</span>
+        <span>Primary 6.1:1</span>
+        <span>Muted 5.0:1</span>
+        <span>AA</span>
+      </div>
+    </article>
+
+    <!-- ═══════════════════════════════════════ PALETTE 2: QUANTUM LAB ═══════ -->
+    <article class="palette"
+      data-dark="--bg: oklch(0.11 0.01 260); --fg: oklch(0.97 0.01 260); --card: oklch(0.16 0.015 260); --card-fg: oklch(0.97 0.01 260); --primary: oklch(0.76 0.18 280); --primary-fg: oklch(0.10 0 0); --muted: oklch(0.18 0.015 260); --muted-fg: oklch(0.67 0.01 260); --border: oklch(0.24 0.02 260); --ring: oklch(0.76 0.18 280); --input: oklch(0.16 0.015 260); --radius: 8px;"
+      data-light="--bg: oklch(0.98 0.005 260); --fg: oklch(0.18 0.02 260); --card: oklch(1.00 0 0); --card-fg: oklch(0.18 0.02 260); --primary: oklch(0.44 0.18 280); --primary-fg: oklch(0.98 0 0); --muted: oklch(0.95 0.005 260); --muted-fg: oklch(0.48 0.015 260); --border: oklch(0.90 0.01 260); --ring: oklch(0.44 0.18 280); --input: oklch(0.96 0.005 260); --radius: 8px;"
+      style="--bg: oklch(0.11 0.01 260); --fg: oklch(0.97 0.01 260); --card: oklch(0.16 0.015 260); --card-fg: oklch(0.97 0.01 260); --primary: oklch(0.76 0.18 280); --primary-fg: oklch(0.10 0 0); --muted: oklch(0.18 0.015 260); --muted-fg: oklch(0.67 0.01 260); --border: oklch(0.24 0.02 260); --ring: oklch(0.76 0.18 280); --input: oklch(0.16 0.015 260); --radius: 8px;">
+
+      <header class="palette-header">
+        <div>
+          <h2 class="palette-name"><span class="palette-number">2</span>Quantum Lab</h2>
+          <p class="palette-vibe">ai · technical · premium · serious — curated</p>
+        </div>
+      </header>
+
+      <div class="swatches">
+        <div class="swatch" style="background: #08080F;"><span class="swatch-label">#08080F</span></div>
+        <div class="swatch" style="background: #101119;"><span class="swatch-label">#101119</span></div>
+        <div class="swatch" style="background: #A978EB;"><span class="swatch-label">#A978EB</span></div>
+        <div class="swatch" style="background: #C4A6F1;"><span class="swatch-label">#C4A6F1</span></div>
+        <div class="swatch" style="background: #F2F1F5;"><span class="swatch-label">#F2F1F5</span></div>
+      </div>
+
+      <div class="ui">
+        <div>
+          <p class="muted" style="margin-bottom: 4px;">Privacy score</p>
+          <div class="score-ring"><span>92</span></div>
+          <h3 class="headline" style="font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums;">92 / 100</h3>
+          <p class="muted">14 apps monitored · <span class="badge">Secure</span></p>
+          <div class="buttons" style="margin-top: 16px;">
+            <button class="btn btn-primary">Run scan</button>
+            <button class="btn btn-secondary">View report</button>
+          </div>
+        </div>
+        <div class="card">
+          <p class="card-label">Highest risk app</p>
+          <p class="card-value" style="font-size: 16px;">Zoom.app</p>
+          <p class="card-sub">Camera + Microphone · risk score 38</p>
+        </div>
+      </div>
+
+      <div class="contrast">
+        <span>Body 15.2:1</span>
+        <span>Primary 7.0:1</span>
+        <span>Muted 5.2:1</span>
+        <span>AA</span>
+      </div>
+    </article>
+
+    <!-- ═══════════════════════════════════════ PALETTE 3: MERIDIAN ═══════ -->
+    <article class="palette"
+      data-dark="--bg: oklch(0.13 0.015 250); --fg: oklch(0.96 0.01 250); --card: oklch(0.18 0.02 250); --card-fg: oklch(0.96 0.01 250); --primary: oklch(0.76 0.16 245); --primary-fg: oklch(0.10 0 0); --muted: oklch(0.20 0.02 250); --muted-fg: oklch(0.66 0.01 250); --border: oklch(0.26 0.02 250); --ring: oklch(0.76 0.16 245); --input: oklch(0.18 0.02 250); --radius: 8px;"
+      data-light="--bg: oklch(0.98 0.008 250); --fg: oklch(0.18 0.02 250); --card: oklch(1.00 0 0); --card-fg: oklch(0.18 0.02 250); --primary: oklch(0.44 0.16 245); --primary-fg: oklch(0.98 0 0); --muted: oklch(0.95 0.006 250); --muted-fg: oklch(0.48 0.012 250); --border: oklch(0.90 0.01 250); --ring: oklch(0.44 0.16 245); --input: oklch(0.96 0.006 250); --radius: 8px;"
+      style="--bg: oklch(0.13 0.015 250); --fg: oklch(0.96 0.01 250); --card: oklch(0.18 0.02 250); --card-fg: oklch(0.96 0.01 250); --primary: oklch(0.76 0.16 245); --primary-fg: oklch(0.10 0 0); --muted: oklch(0.20 0.02 250); --muted-fg: oklch(0.66 0.01 250); --border: oklch(0.26 0.02 250); --ring: oklch(0.76 0.16 245); --input: oklch(0.18 0.02 250); --radius: 8px;">
+
+      <header class="palette-header">
+        <div>
+          <h2 class="palette-name"><span class="palette-number">3</span>Meridian</h2>
+          <p class="palette-vibe">ai · data · serious · premium · calm — curated</p>
+        </div>
+      </header>
+
+      <div class="swatches">
+        <div class="swatch" style="background: #0B0E18;"><span class="swatch-label">#0B0E18</span></div>
+        <div class="swatch" style="background: #141826;"><span class="swatch-label">#141826</span></div>
+        <div class="swatch" style="background: #7B9AE8;"><span class="swatch-label">#7B9AE8</span></div>
+        <div class="swatch" style="background: #A8BCE8;"><span class="swatch-label">#A8BCE8</span></div>
+        <div class="swatch" style="background: #EFF1F6;"><span class="swatch-label">#EFF1F6</span></div>
+      </div>
+
+      <div class="ui">
+        <div>
+          <p class="muted" style="margin-bottom: 4px;">Privacy score</p>
+          <div class="score-ring"><span>92</span></div>
+          <h3 class="headline" style="font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums;">92 / 100</h3>
+          <p class="muted">14 apps monitored · <span class="badge">Secure</span></p>
+          <div class="buttons" style="margin-top: 16px;">
+            <button class="btn btn-primary">Run scan</button>
+            <button class="btn btn-secondary">View report</button>
+          </div>
+        </div>
+        <div class="card">
+          <p class="card-label">Highest risk app</p>
+          <p class="card-value" style="font-size: 16px;">Zoom.app</p>
+          <p class="card-sub">Camera + Microphone · risk score 38</p>
+        </div>
+      </div>
+
+      <div class="contrast">
+        <span>Body 13.1:1</span>
+        <span>Primary 6.4:1</span>
+        <span>Muted 4.9:1</span>
+        <span>AA</span>
+      </div>
+    </article>
+
+    <!-- ═══════════════════════════════════════ PALETTE 4: WARM OBSIDIAN ═══════ -->
+    <article class="palette"
+      data-dark="--bg: oklch(0.12 0.015 55); --fg: oklch(0.96 0.012 60); --card: oklch(0.17 0.018 55); --card-fg: oklch(0.96 0.012 60); --primary: oklch(0.74 0.15 195); --primary-fg: oklch(0.10 0 0); --muted: oklch(0.19 0.018 55); --muted-fg: oklch(0.66 0.01 60); --border: oklch(0.25 0.018 55); --ring: oklch(0.74 0.15 195); --input: oklch(0.17 0.018 55); --radius: 8px;"
+      data-light="--bg: oklch(0.98 0.007 55); --fg: oklch(0.18 0.015 55); --card: oklch(1.00 0 0); --card-fg: oklch(0.18 0.015 55); --primary: oklch(0.44 0.15 195); --primary-fg: oklch(0.98 0 0); --muted: oklch(0.95 0.006 55); --muted-fg: oklch(0.48 0.012 55); --border: oklch(0.90 0.01 55); --ring: oklch(0.44 0.15 195); --input: oklch(0.96 0.006 55); --radius: 8px;"
+      style="--bg: oklch(0.12 0.015 55); --fg: oklch(0.96 0.012 60); --card: oklch(0.17 0.018 55); --card-fg: oklch(0.96 0.012 60); --primary: oklch(0.74 0.15 195); --primary-fg: oklch(0.10 0 0); --muted: oklch(0.19 0.018 55); --muted-fg: oklch(0.66 0.01 60); --border: oklch(0.25 0.018 55); --ring: oklch(0.74 0.15 195); --input: oklch(0.17 0.018 55); --radius: 8px;">
+
+      <header class="palette-header">
+        <div>
+          <h2 class="palette-name"><span class="palette-number">4</span>Warm Obsidian</h2>
+          <p class="palette-vibe">warm intelligence · teal-technical on dark amber base — generated (tight match)</p>
+        </div>
+      </header>
+
+      <div class="swatches">
+        <div class="swatch" style="background: #100D08;"><span class="swatch-label">#100D08</span></div>
+        <div class="swatch" style="background: #1A1611;"><span class="swatch-label">#1A1611</span></div>
+        <div class="swatch" style="background: #38BEC8;"><span class="swatch-label">#38BEC8</span></div>
+        <div class="swatch" style="background: #7DD7DF;"><span class="swatch-label">#7DD7DF</span></div>
+        <div class="swatch" style="background: #F4F1EA;"><span class="swatch-label">#F4F1EA</span></div>
+      </div>
+
+      <div class="ui">
+        <div>
+          <p class="muted" style="margin-bottom: 4px;">Privacy score</p>
+          <div class="score-ring"><span>92</span></div>
+          <h3 class="headline" style="font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums;">92 / 100</h3>
+          <p class="muted">14 apps monitored · <span class="badge">Secure</span></p>
+          <div class="buttons" style="margin-top: 16px;">
+            <button class="btn btn-primary">Run scan</button>
+            <button class="btn btn-secondary">View report</button>
+          </div>
+        </div>
+        <div class="card">
+          <p class="card-label">Highest risk app</p>
+          <p class="card-value" style="font-size: 16px;">Zoom.app</p>
+          <p class="card-sub">Camera + Microphone · risk score 38</p>
+        </div>
+      </div>
+
+      <div class="contrast">
+        <span>Body 14.0:1</span>
+        <span>Primary 5.5:1</span>
+        <span>Muted 4.8:1</span>
+        <span>AA</span>
+      </div>
+    </article>
+
+    <!-- ═══════════════════════════════════════ PALETTE 5: PHOSPHOR ═══════ -->
+    <article class="palette"
+      data-dark="--bg: oklch(0.12 0.02 50); --fg: oklch(0.97 0.01 65); --card: oklch(0.17 0.025 50); --card-fg: oklch(0.97 0.01 65); --primary: oklch(0.78 0.16 65); --primary-fg: oklch(0.10 0 0); --muted: oklch(0.19 0.025 50); --muted-fg: oklch(0.67 0.01 65); --border: oklch(0.25 0.025 50); --ring: oklch(0.78 0.16 65); --input: oklch(0.17 0.025 50); --radius: 8px;"
+      data-light="--bg: oklch(0.98 0.008 60); --fg: oklch(0.18 0.02 50); --card: oklch(1.00 0 0); --card-fg: oklch(0.18 0.02 50); --primary: oklch(0.44 0.16 65); --primary-fg: oklch(0.98 0 0); --muted: oklch(0.95 0.006 60); --muted-fg: oklch(0.48 0.012 60); --border: oklch(0.90 0.01 60); --ring: oklch(0.44 0.16 65); --input: oklch(0.96 0.006 60); --radius: 8px;"
+      style="--bg: oklch(0.12 0.02 50); --fg: oklch(0.97 0.01 65); --card: oklch(0.17 0.025 50); --card-fg: oklch(0.97 0.01 65); --primary: oklch(0.78 0.16 65); --primary-fg: oklch(0.10 0 0); --muted: oklch(0.19 0.025 50); --muted-fg: oklch(0.67 0.01 65); --border: oklch(0.25 0.025 50); --ring: oklch(0.78 0.16 65); --input: oklch(0.17 0.025 50); --radius: 8px;">
+
+      <header class="palette-header">
+        <div>
+          <h2 class="palette-name"><span class="palette-number">5</span>Phosphor</h2>
+          <p class="palette-vibe">amber intelligence · warm terminal energy · bold — generated (bolder)</p>
+        </div>
+      </header>
+
+      <div class="swatches">
+        <div class="swatch" style="background: #100D07;"><span class="swatch-label">#100D07</span></div>
+        <div class="swatch" style="background: #1B160F;"><span class="swatch-label">#1B160F</span></div>
+        <div class="swatch" style="background: #D4A648;"><span class="swatch-label">#D4A648</span></div>
+        <div class="swatch" style="background: #E5C988;"><span class="swatch-label">#E5C988</span></div>
+        <div class="swatch" style="background: #F5F3EE;"><span class="swatch-label">#F5F3EE</span></div>
+      </div>
+
+      <div class="ui">
+        <div>
+          <p class="muted" style="margin-bottom: 4px;">Privacy score</p>
+          <div class="score-ring"><span>92</span></div>
+          <h3 class="headline" style="font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums;">92 / 100</h3>
+          <p class="muted">14 apps monitored · <span class="badge">Secure</span></p>
+          <div class="buttons" style="margin-top: 16px;">
+            <button class="btn btn-primary">Run scan</button>
+            <button class="btn btn-secondary">View report</button>
+          </div>
+        </div>
+        <div class="card">
+          <p class="card-label">Highest risk app</p>
+          <p class="card-value" style="font-size: 16px;">Zoom.app</p>
+          <p class="card-sub">Camera + Microphone · risk score 38</p>
+        </div>
+      </div>
+
+      <div class="contrast">
+        <span>Body 14.3:1</span>
+        <span>Primary 6.2:1</span>
+        <span>Muted 5.1:1</span>
+        <span>AA</span>
+      </div>
+    </article>
+
+    <!-- ═══════════════════════════════════════ PALETTE 6: WARM DUSK ═══════ -->
+    <article class="palette"
+      data-dark="--bg: oklch(0.13 0.015 65); --fg: oklch(0.96 0.01 70); --card: oklch(0.18 0.018 65); --card-fg: oklch(0.96 0.01 70); --primary: oklch(0.72 0.12 290); --primary-fg: oklch(0.10 0 0); --muted: oklch(0.20 0.018 65); --muted-fg: oklch(0.66 0.01 70); --border: oklch(0.26 0.018 65); --ring: oklch(0.72 0.12 290); --input: oklch(0.18 0.018 65); --radius: 8px;"
+      data-light="--bg: oklch(0.98 0.007 70); --fg: oklch(0.18 0.015 65); --card: oklch(1.00 0 0); --card-fg: oklch(0.18 0.015 65); --primary: oklch(0.44 0.12 290); --primary-fg: oklch(0.98 0 0); --muted: oklch(0.95 0.005 70); --muted-fg: oklch(0.48 0.01 70); --border: oklch(0.90 0.01 70); --ring: oklch(0.44 0.12 290); --input: oklch(0.96 0.006 70); --radius: 8px;"
+      style="--bg: oklch(0.13 0.015 65); --fg: oklch(0.96 0.01 70); --card: oklch(0.18 0.018 65); --card-fg: oklch(0.96 0.01 70); --primary: oklch(0.72 0.12 290); --primary-fg: oklch(0.10 0 0); --muted: oklch(0.20 0.018 65); --muted-fg: oklch(0.66 0.01 70); --border: oklch(0.26 0.018 65); --ring: oklch(0.72 0.12 290); --input: oklch(0.18 0.018 65); --radius: 8px;">
+
+      <header class="palette-header">
+        <div>
+          <h2 class="palette-name"><span class="palette-number">6</span>Warm Dusk</h2>
+          <p class="palette-vibe">personal warmth · Arc-inspired muted lavender · softer — generated (softer)</p>
+        </div>
+      </header>
+
+      <div class="swatches">
+        <div class="swatch" style="background: #0F0C09;"><span class="swatch-label">#0F0C09</span></div>
+        <div class="swatch" style="background: #1A1712;"><span class="swatch-label">#1A1712</span></div>
+        <div class="swatch" style="background: #9E7BD6;"><span class="swatch-label">#9E7BD6</span></div>
+        <div class="swatch" style="background: #C0A9E0;"><span class="swatch-label">#C0A9E0</span></div>
+        <div class="swatch" style="background: #F3F1EC;"><span class="swatch-label">#F3F1EC</span></div>
+      </div>
+
+      <div class="ui">
+        <div>
+          <p class="muted" style="margin-bottom: 4px;">Privacy score</p>
+          <div class="score-ring"><span>92</span></div>
+          <h3 class="headline" style="font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums;">92 / 100</h3>
+          <p class="muted">14 apps monitored · <span class="badge">Secure</span></p>
+          <div class="buttons" style="margin-top: 16px;">
+            <button class="btn btn-primary">Run scan</button>
+            <button class="btn btn-secondary">View report</button>
+          </div>
+        </div>
+        <div class="card">
+          <p class="card-label">Highest risk app</p>
+          <p class="card-value" style="font-size: 16px;">Zoom.app</p>
+          <p class="card-sub">Camera + Microphone · risk score 38</p>
+        </div>
+      </div>
+
+      <div class="contrast">
+        <span>Body 13.3:1</span>
+        <span>Primary 4.9:1</span>
+        <span>Muted 4.8:1</span>
+        <span>AA</span>
+      </div>
+    </article>
+
+    <div class="footer-cta">
+      Pick one: type <code>1</code> through <code>6</code> in Claude Code.<br />
+      Want variations? Try <code>more like 3</code>, <code>more minimal</code>, or <code>none</code>.
+    </div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const btn = document.getElementById('theme-toggle');
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      btn.textContent = next === 'dark' ? 'Switch to Light' : 'Switch to Dark';
+      document.querySelectorAll('.palette').forEach((el) => {
+        const tokens = next === 'dark' ? el.dataset.dark : el.dataset.light;
+        el.setAttribute('style', tokens);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -163,6 +163,7 @@ struct NetworkView: View {
             if let selectedEvent = selectedEvent {
                 NetworkEventInspectorView(event: selectedEvent)
                     .frame(minWidth: 300)
+                    .transition(PrivraMotion.transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity), reduceMotion: reduceMotion))
             } else {
                 EmptyStateView(
                     title: "Select an Event",
@@ -170,8 +171,10 @@ struct NetworkView: View {
                     systemImage: "sidebar.right"
                 )
                 .frame(minWidth: 300)
+                .transition(PrivraMotion.transition(.opacity, reduceMotion: reduceMotion))
             }
         }
+        .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: selectedEvent != nil)
         .background(Color.privraBackground)
         .onAppear { refreshEvents() }
         .onReceive(monitor.$activeConnectionsCount) { _ in

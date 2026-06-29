@@ -101,10 +101,13 @@ struct AppsView: View {
             // RIGHT PANE — detail, inline as second child of HSplitView
             if let selectedApp = selectedApp {
                 AppDetailView(app: selectedApp)
+                    .transition(PrivraMotion.transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity), reduceMotion: reduceMotion))
             } else {
                 EmptyStateView(title: "Select an App", subtitle: "Choose an application from the list to view privacy details.", systemImage: "sidebar.left")
+                    .transition(PrivraMotion.transition(.opacity, reduceMotion: reduceMotion))
             }
         }
+        .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: selectedApp != nil)
         .onAppear { refreshApps() }
     }
     
