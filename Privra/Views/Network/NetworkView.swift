@@ -88,12 +88,17 @@ struct NetworkView: View {
 
                         Button(action: { scanNetwork() }) {
                             HStack(spacing: PrivraSpacing.sm) {
-                                if isScanning {
-                                    ProgressView()
-                                        .controlSize(.small)
-                                } else {
-                                    Image(systemName: "arrow.clockwise")
+                                Group {
+                                    if isScanning {
+                                        ProgressView()
+                                            .controlSize(.small)
+                                            .transition(.opacity)
+                                    } else {
+                                        Image(systemName: "arrow.clockwise")
+                                            .transition(.opacity)
+                                    }
                                 }
+                                .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: isScanning)
                                 Text("Scan Now")
                             }
                         }

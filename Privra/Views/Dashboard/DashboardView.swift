@@ -37,13 +37,18 @@ struct DashboardView: View {
                         }
                     }) {
                         HStack(spacing: 4) {
-                            if scanCoordinator.isScanning {
-                                ProgressView()
-                                    .scaleEffect(0.7)
-                                    .frame(width: 14, height: 14)
-                            } else {
-                                Image(systemName: "arrow.clockwise")
+                            Group {
+                                if scanCoordinator.isScanning {
+                                    ProgressView()
+                                        .scaleEffect(0.7)
+                                        .frame(width: 14, height: 14)
+                                        .transition(.opacity)
+                                } else {
+                                    Image(systemName: "arrow.clockwise")
+                                        .transition(.opacity)
+                                }
                             }
+                            .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: scanCoordinator.isScanning)
                             Text(scanCoordinator.isScanning ? "Scanning..." : "Scan Now")
                         }
                         .font(.privraCaption)
@@ -139,7 +144,7 @@ struct DashboardView: View {
                     )
                     .frame(width: 140, height: 140)
                     .rotationEffect(.degrees(-90))
-                    .animation(.spring(response: 1.0, dampingFraction: 0.8), value: computedScore)
+                    .animation(PrivraMotion.animation(.spring(response: 0.55, dampingFraction: 0.85), reduceMotion: reduceMotion), value: computedScore)
 
                 VStack(spacing: 2) {
                     Text("\(computedScore)")

@@ -86,12 +86,17 @@ struct AppsView: View {
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button(action: { scanApps() }) {
-                        if isScanning {
-                            ProgressView()
-                                .controlSize(.small)
-                        } else {
-                            Text("Scan Apps")
+                        Group {
+                            if isScanning {
+                                ProgressView()
+                                    .controlSize(.small)
+                                    .transition(.opacity)
+                            } else {
+                                Text("Scan Apps")
+                                    .transition(.opacity)
+                            }
                         }
+                        .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: isScanning)
                     }
                     .disabled(isScanning)
                 }
