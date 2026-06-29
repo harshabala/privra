@@ -38,7 +38,7 @@ struct OnboardingView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .animation(PrivraMotion.animation(.easeInOut(duration: 0.3), reduceMotion: reduceMotion), value: currentStep)
+                .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: currentStep)
 
                 // Footer Navigation
                 footerView
@@ -229,7 +229,7 @@ struct OnboardingView: View {
                     Capsule()
                         .fill(currentStep == index ? Color.privraAccent : Color.privraSecondaryText.opacity(0.3))
                         .frame(width: currentStep == index ? 24 : 8, height: 8)
-                        .animation(PrivraMotion.animation(.spring(), reduceMotion: reduceMotion), value: currentStep)
+                        .animation(PrivraMotion.animation(PrivraAnimation.interactive, reduceMotion: reduceMotion), value: currentStep)
                 }
             }
 

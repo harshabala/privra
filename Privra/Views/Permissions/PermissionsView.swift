@@ -156,6 +156,7 @@ struct PermissionsView: View {
                     .padding(PrivraSpacing.sm)
                     .background(Color.black.opacity(0.3))
                     .clipShape(RoundedRectangle(cornerRadius: PrivraRadius.sm))
+                    .transition(PrivraMotion.transition(.asymmetric(insertion: .opacity.combined(with: .offset(y: 4)), removal: .opacity), reduceMotion: reduceMotion))
             }
         }
         .padding()
