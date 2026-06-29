@@ -11,6 +11,7 @@ import AppKit
 
 @MainActor
 struct NetworkView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var monitor = NetworkMonitorAgent.shared
     @ObservedObject private var graph = PrivacyKnowledgeGraph.shared
     
@@ -128,6 +129,13 @@ struct NetworkView: View {
                         actionTitle: "Scan Now",
                         action: { scanNetwork() }
                     )
+                    .transition(PrivraMotion.transition(
+                        .asymmetric(
+                            insertion: .opacity.combined(with: .offset(y: 8)),
+                            removal: .opacity
+                        ),
+                        reduceMotion: reduceMotion
+                    ))
                     Spacer()
                 } else {
                     List(filteredEvents, selection: $selectedEvent) { event in
@@ -135,10 +143,18 @@ struct NetworkView: View {
                             .contentShape(Rectangle())
                             .tag(event)
                     }
-                    .animation(PrivraAnimation.stateChange, value: selectedFilter)
-                    .animation(PrivraAnimation.stateChange, value: searchText)
+                    .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: selectedFilter)
+                    .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: searchText)
+                    .transition(PrivraMotion.transition(
+                        .asymmetric(
+                            insertion: .opacity.combined(with: .offset(y: 8)),
+                            removal: .opacity
+                        ),
+                        reduceMotion: reduceMotion
+                    ))
                 }
             }
+            .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: filteredEvents.isEmpty)
             .frame(minWidth: 420)
             .navigationTitle("Network Activity")
             .searchable(text: $searchText, prompt: "Search app, domain, or IP...")

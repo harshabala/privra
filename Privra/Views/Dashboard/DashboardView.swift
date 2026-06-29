@@ -252,14 +252,29 @@ struct DashboardView: View {
                 )
                 .frame(maxWidth: .infinity)
                 .privraCard()
+                .transition(PrivraMotion.transition(
+                    .asymmetric(
+                        insertion: .opacity.combined(with: .offset(y: 8)),
+                        removal: .opacity
+                    ),
+                    reduceMotion: reduceMotion
+                ))
             } else {
                 VStack(spacing: PrivraSpacing.sm) {
                     ForEach(recentEvents, id: \.id) { event in
                         RecentEventRow(event: event)
                     }
                 }
+                .transition(PrivraMotion.transition(
+                    .asymmetric(
+                        insertion: .opacity.combined(with: .offset(y: 8)),
+                        removal: .opacity
+                    ),
+                    reduceMotion: reduceMotion
+                ))
             }
         }
+        .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: recentEvents.isEmpty)
     }
 
     // MARK: - Data Methods

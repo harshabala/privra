@@ -55,6 +55,13 @@ struct AppsView: View {
                 if filteredApps.isEmpty {
                     Spacer()
                     EmptyStateView(title: "No Apps Found", subtitle: "Click Scan Apps to discover applications.", systemImage: "app.dashed")
+                        .transition(PrivraMotion.transition(
+                            .asymmetric(
+                                insertion: .opacity.combined(with: .offset(y: 8)),
+                                removal: .opacity
+                            ),
+                            reduceMotion: reduceMotion
+                        ))
                     Spacer()
                 } else {
                     List(filteredApps, selection: $selectedApp) { app in
@@ -64,8 +71,16 @@ struct AppsView: View {
                     }
                     .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: filter)
                     .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: searchText)
+                    .transition(PrivraMotion.transition(
+                        .asymmetric(
+                            insertion: .opacity.combined(with: .offset(y: 8)),
+                            removal: .opacity
+                        ),
+                        reduceMotion: reduceMotion
+                    ))
                 }
             }
+            .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: filteredApps.isEmpty)
             .navigationTitle("Applications")
             .searchable(text: $searchText, prompt: "Search apps...")
             .toolbar {

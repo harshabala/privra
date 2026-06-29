@@ -158,6 +158,13 @@ struct FilesView: View {
                     actionTitle: "Scan Now",
                     action: { monitor.runMonitor() }
                 )
+                .transition(PrivraMotion.transition(
+                    .asymmetric(
+                        insertion: .opacity.combined(with: .offset(y: 8)),
+                        removal: .opacity
+                    ),
+                    reduceMotion: reduceMotion
+                ))
             } else {
                 ScrollView {
                     LazyVStack(spacing: PrivraSpacing.md) {
@@ -167,8 +174,16 @@ struct FilesView: View {
                     }
                     .padding()
                 }
+                .transition(PrivraMotion.transition(
+                    .asymmetric(
+                        insertion: .opacity.combined(with: .offset(y: 8)),
+                        removal: .opacity
+                    ),
+                    reduceMotion: reduceMotion
+                ))
             }
         }
+        .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: filteredEvents.isEmpty)
         .background(Color.privraBackground)
         .onAppear {
             monitor.refreshEvents()

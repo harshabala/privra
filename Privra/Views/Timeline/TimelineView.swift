@@ -2,6 +2,7 @@ import SwiftUI
 
 @MainActor
 struct TimelineView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var graph = PrivacyKnowledgeGraph.shared
     @ObservedObject private var timelineAgent = TimelineAgent.shared
     @State private var searchText = ""
@@ -56,6 +57,13 @@ struct TimelineView: View {
             // Events List
             if events.isEmpty {
                 EmptyStateView(title: "No Events Found", subtitle: "Start monitoring or adjust filters to view activity.", systemImage: "clock.arrow.circlepath")
+                    .transition(PrivraMotion.transition(
+                        .asymmetric(
+                            insertion: .opacity.combined(with: .offset(y: 8)),
+                            removal: .opacity
+                        ),
+                        reduceMotion: reduceMotion
+                    ))
             } else {
                 ScrollView {
                     LazyVStack(spacing: PrivraSpacing.sm) {
@@ -63,12 +71,20 @@ struct TimelineView: View {
                             eventRow(event)
                         }
                     }
-                    .animation(PrivraAnimation.stateChange, value: selectedSeverity)
-                    .animation(PrivraAnimation.stateChange, value: searchText)
+                    .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: selectedSeverity)
+                    .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: searchText)
                     .padding()
                 }
+                .transition(PrivraMotion.transition(
+                    .asymmetric(
+                        insertion: .opacity.combined(with: .offset(y: 8)),
+                        removal: .opacity
+                    ),
+                    reduceMotion: reduceMotion
+                ))
             }
         }
+        .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: events.isEmpty)
         .background(Color.privraBackground)
         .onAppear {
             timelineAgent.startMonitoring()

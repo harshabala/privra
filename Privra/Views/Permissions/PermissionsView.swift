@@ -80,6 +80,13 @@ struct PermissionsView: View {
                     actionTitle: "Scan Permissions",
                     action: { scanPermissions() }
                 )
+                .transition(PrivraMotion.transition(
+                    .asymmetric(
+                        insertion: .opacity.combined(with: .offset(y: 8)),
+                        removal: .opacity
+                    ),
+                    reduceMotion: reduceMotion
+                ))
             } else {
                 ScrollView {
                     LazyVStack(spacing: PrivraSpacing.md) {
@@ -89,8 +96,16 @@ struct PermissionsView: View {
                     }
                     .padding()
                 }
+                .transition(PrivraMotion.transition(
+                    .asymmetric(
+                        insertion: .opacity.combined(with: .offset(y: 8)),
+                        removal: .opacity
+                    ),
+                    reduceMotion: reduceMotion
+                ))
             }
         }
+        .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: filteredPermissions.isEmpty)
         .background(Color.privraBackground)
         .onAppear { refreshData() }
     }
