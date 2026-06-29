@@ -111,12 +111,10 @@ struct PrivraAnimation {
 // MARK: - Motion Helpers
 
 struct PrivraMotion {
-    /// Returns nil (no animation) when reduceMotion is on, so `withAnimation` becomes instant.
     static func animation(_ base: Animation, reduceMotion: Bool) -> Animation? {
         reduceMotion ? nil : base
     }
 
-    /// Returns .identity (instant, no transition) when reduceMotion is on.
     static func transition(_ base: AnyTransition, reduceMotion: Bool) -> AnyTransition {
         reduceMotion ? .identity : base
     }
