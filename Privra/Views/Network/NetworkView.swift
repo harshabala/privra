@@ -84,7 +84,7 @@ struct NetworkView: View {
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(monitor.isMonitoring ? Color.privraHighRisk : Color.privraAccent)
-                        
+
                         Button(action: { scanNetwork() }) {
                             HStack(spacing: PrivraSpacing.sm) {
                                 if isScanning {
@@ -96,6 +96,7 @@ struct NetworkView: View {
                                 Text("Scan Now")
                             }
                         }
+                        .buttonStyle(PrivraButtonStyle())
                         .disabled(isScanning)
                     }
                     
@@ -134,6 +135,8 @@ struct NetworkView: View {
                             .contentShape(Rectangle())
                             .tag(event)
                     }
+                    .animation(PrivraAnimation.stateChange, value: selectedFilter)
+                    .animation(PrivraAnimation.stateChange, value: searchText)
                 }
             }
             .frame(minWidth: 420)
@@ -168,6 +171,7 @@ struct NetworkView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(value)
                     .font(.privraHeadline)
+                    .monospacedDigit()
                     .foregroundStyle(Color.privraText)
                 Text(title)
                     .font(.privraCaption)
@@ -202,6 +206,7 @@ struct NetworkView: View {
                     if let pid = event.processId {
                         Text("PID: \(pid)")
                             .font(.privraCaption)
+                            .monospacedDigit()
                             .foregroundStyle(Color.privraSecondaryText)
                     }
                 }
@@ -215,6 +220,7 @@ struct NetworkView: View {
             // Timestamp
             Text(event.timestamp.formatted(date: .omitted, time: .shortened))
                 .font(.privraCaption)
+                .monospacedDigit()
                 .foregroundStyle(Color.privraSecondaryText)
             
             // Tracker badge
@@ -277,6 +283,7 @@ struct NetworkEventInspectorView: View {
                         if let pid = event.processId {
                             Text("Process ID: \(pid)")
                                 .font(.privraCaption)
+                                .monospacedDigit()
                                 .foregroundStyle(Color.privraSecondaryText)
                         }
                     }

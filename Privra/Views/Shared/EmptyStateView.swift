@@ -27,11 +27,14 @@ struct EmptyStateView: View {
             Text(title)
                 .font(.privraTitle)
                 .foregroundStyle(Color.privraText)
-            
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+
             Text(subtitle)
                 .font(.privraBody)
                 .foregroundStyle(Color.privraSecondaryText)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: 320)
             
             if let actionTitle = actionTitle, let action = action {
@@ -44,7 +47,7 @@ struct EmptyStateView: View {
                         .foregroundStyle(Color.black)
                         .clipShape(RoundedRectangle(cornerRadius: PrivraRadius.sm))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(PrivraButtonStyle())
                 .padding(.top, PrivraSpacing.sm)
             }
         }

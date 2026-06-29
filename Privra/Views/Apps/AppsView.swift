@@ -61,6 +61,8 @@ struct AppsView: View {
                             .contentShape(Rectangle())
                             .tag(app)
                     }
+                    .animation(PrivraAnimation.stateChange, value: filter)
+                    .animation(PrivraAnimation.stateChange, value: searchText)
                 }
             }
             .navigationTitle("Applications")
@@ -114,19 +116,20 @@ struct AppsView: View {
     private func riskBadge(_ score: Int) -> some View {
         Text("Risk: \(score)")
             .font(.privraCaption)
+            .monospacedDigit()
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .background(score > 70 ? Color.privraHighRisk : (score > 30 ? Color.privraMediumRisk : Color.privraLowRisk))
             .foregroundStyle(score > 70 ? Color.white : Color.black)
             .clipShape(Capsule())
     }
-    
+
     private func refreshApps() { apps = graph.queryApps() }
     private func scanApps() {
         Task {
             isScanning = true
             _ = await AppInventoryAgent.shared.scanInstalledApps()
-            refreshApps()
+            withAnimation(PrivraAnimation.stateChange) { refreshApps() }
             isScanning = false
         }
     }

@@ -189,7 +189,7 @@ struct SettingsView: View {
                                         .stroke(Color.privraAccent.opacity(0.4), lineWidth: 1)
                                 )
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(PrivraButtonStyle())
                         }
                         .padding(.vertical, PrivraSpacing.xs)
                     }
@@ -255,7 +255,7 @@ struct SettingsView: View {
                                     .foregroundStyle(Color.privraAccent)
                                     .clipShape(RoundedRectangle(cornerRadius: PrivraRadius.sm, style: .continuous))
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(PrivraButtonStyle())
                         }
                         .padding(.vertical, PrivraSpacing.xs)
 
@@ -289,7 +289,7 @@ struct SettingsView: View {
                                     .foregroundStyle(Color.privraHighRisk)
                                     .clipShape(RoundedRectangle(cornerRadius: PrivraRadius.sm, style: .continuous))
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(PrivraButtonStyle())
                         }
                         .padding(.vertical, PrivraSpacing.xs)
                     }
@@ -325,7 +325,7 @@ struct SettingsView: View {
                                     .foregroundStyle(Color.privraAccent)
                                     .clipShape(RoundedRectangle(cornerRadius: PrivraRadius.sm, style: .continuous))
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(PrivraButtonStyle())
                         }
                         .padding(.vertical, PrivraSpacing.xs)
                     }

@@ -208,7 +208,7 @@ struct OnboardingView: View {
                             .stroke(Color.privraAccent.opacity(0.5), lineWidth: 1)
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(PrivraButtonStyle())
             }
             .padding(PrivraSpacing.lg)
             .privraCard()
@@ -242,7 +242,7 @@ struct OnboardingView: View {
                             currentStep -= 1
                         }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PrivraButtonStyle())
                     .font(.privraBody)
                     .foregroundStyle(Color.privraSecondaryText)
                 }
@@ -261,7 +261,7 @@ struct OnboardingView: View {
                             .foregroundStyle(Color.black)
                             .clipShape(RoundedRectangle(cornerRadius: PrivraRadius.sm, style: .continuous))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PrivraButtonStyle())
                 } else {
                     Button {
                         completeOnboarding()
@@ -274,7 +274,7 @@ struct OnboardingView: View {
                             .foregroundStyle(Color.black)
                             .clipShape(RoundedRectangle(cornerRadius: PrivraRadius.sm, style: .continuous))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PrivraButtonStyle())
                 }
             }
         }

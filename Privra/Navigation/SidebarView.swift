@@ -22,6 +22,7 @@ struct SidebarView: View {
                 Text("PRIVRA")
                     .font(.privraCaption)
                     .foregroundStyle(Color.privraSecondaryText)
+                    .tracking(1.0)
                     .padding(.top, PrivraSpacing.sm)
             }
 
@@ -35,6 +36,7 @@ struct SidebarView: View {
                 Text("SYSTEM")
                     .font(.privraCaption)
                     .foregroundStyle(Color.privraSecondaryText)
+                    .tracking(1.0)
             }
         }
         .listStyle(.sidebar)

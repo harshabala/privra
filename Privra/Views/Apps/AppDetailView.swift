@@ -80,6 +80,7 @@ struct AppDetailView: View {
                 
                 Text("\(app.riskScore)")
                     .font(.system(size: 32, weight: .bold, design: .rounded))
+                    .monospacedDigit()
                     .foregroundStyle(riskColor(app.riskScore))
                     .padding(.horizontal, PrivraSpacing.md)
                     .padding(.vertical, PrivraSpacing.xs)

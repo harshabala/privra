@@ -16,7 +16,7 @@ struct DashboardView: View {
     @State private var permissions: [PermissionRecord] = []
     @State private var recentEvents: [PrivacyEvent] = []
     @State private var aiBriefing: String = "Analyzing system privacy posture..."
-    
+
     var body: some View {
         ScrollView {
             VStack(spacing: PrivraSpacing.lg) {
@@ -29,8 +29,10 @@ struct DashboardView: View {
                     Button(action: {
                         Task {
                             await scanCoordinator.runScan()
-                            refreshData()
-                            generateAIBriefing()
+                            withAnimation(PrivraAnimation.stateChange) {
+                                refreshData()
+                                generateAIBriefing()
+                            }
                         }
                     }) {
                         HStack(spacing: 4) {
@@ -45,7 +47,7 @@ struct DashboardView: View {
                         }
                         .font(.privraCaption)
                         .padding(.horizontal, PrivraSpacing.md)
-                        .padding(.vertical, PrivraSpacing.sm)
+                        .padding(.vertical, PrivraSpacing.sm + 2)
                         .background(Color.privraSurface)
                         .foregroundStyle(Color.privraAccent)
                         .clipShape(Capsule())
@@ -53,19 +55,19 @@ struct DashboardView: View {
                             Capsule().stroke(Color.privraAccent.opacity(0.3), lineWidth: 1)
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PrivraButtonStyle())
                     .disabled(scanCoordinator.isScanning)
                 }
-                
+
                 // Score & Stats Row
                 HStack(spacing: PrivraSpacing.md) {
                     privacyScoreCard
                     quickStatsCards
                 }
-                
+
                 // AI Briefing Card
                 aiBriefingCard
-                
+
                 // Recent Alerts Section
                 recentAlertsSection
             }
@@ -73,20 +75,24 @@ struct DashboardView: View {
         }
         .background(Color.privraBackground)
         .onAppear {
-            refreshData()
-            generateAIBriefing()
+            withAnimation(PrivraAnimation.entrance) {
+                refreshData()
+                generateAIBriefing()
+            }
             Task {
                 if scanCoordinator.lastScanDate == nil {
                     await scanCoordinator.runScan()
-                    refreshData()
-                    generateAIBriefing()
+                    withAnimation(PrivraAnimation.stateChange) {
+                        refreshData()
+                        generateAIBriefing()
+                    }
                 }
             }
         }
     }
-    
+
     // MARK: - Computed Properties
-    
+
     private var computedScore: Int {
         if permissions.isEmpty && apps.isEmpty {
             return 100
@@ -103,7 +109,7 @@ struct DashboardView: View {
         }
         return max(0, min(100, 100 - deduction))
     }
-    
+
     private var scoreColor: Color {
         let score = computedScore
         if score > 80 {
@@ -114,16 +120,16 @@ struct DashboardView: View {
             return .privraHighRisk
         }
     }
-    
+
     // MARK: - Subviews
-    
+
     private var privacyScoreCard: some View {
         VStack(spacing: PrivraSpacing.md) {
             ZStack {
                 Circle()
                     .stroke(Color.privraBackground.opacity(0.6), lineWidth: 12)
                     .frame(width: 140, height: 140)
-                
+
                 Circle()
                     .trim(from: 0, to: CGFloat(computedScore) / 100.0)
                     .stroke(
@@ -133,22 +139,23 @@ struct DashboardView: View {
                     .frame(width: 140, height: 140)
                     .rotationEffect(.degrees(-90))
                     .animation(.spring(response: 1.0, dampingFraction: 0.8), value: computedScore)
-                
+
                 VStack(spacing: 2) {
                     Text("\(computedScore)")
                         .font(.system(size: 36, weight: .bold, design: .rounded))
+                        .monospacedDigit()
                         .foregroundStyle(scoreColor)
                     Text("/ 100")
                         .font(.privraFootnote)
                         .foregroundStyle(Color.privraSecondaryText)
                 }
             }
-            
+
             VStack(spacing: PrivraSpacing.xs) {
                 Text("Privacy Score")
                     .font(.privraHeadline)
                     .foregroundStyle(Color.privraText)
-                
+
                 Text(computedScore > 80 ? "Secure" : (computedScore >= 50 ? "Review Needed" : "Action Required"))
                     .font(.privraCaption)
                     .foregroundStyle(scoreColor)
@@ -162,7 +169,7 @@ struct DashboardView: View {
         .frame(width: 220)
         .privraCard()
     }
-    
+
     private var quickStatsCards: some View {
         HStack(spacing: PrivraSpacing.md) {
             DashboardStatCard(
@@ -171,14 +178,14 @@ struct DashboardView: View {
                 icon: "app.badge.fill",
                 tint: .privraAppsTint
             )
-            
+
             DashboardStatCard(
                 title: "High Risk Perms",
                 value: "\(permissions.filter { $0.riskLevel == PrivacyRisk.high.rawValue && $0.isAllowed }.count)",
                 icon: "exclamationmark.shield.fill",
                 tint: .privraHighRisk
             )
-            
+
             DashboardStatCard(
                 title: "Recent Events",
                 value: "\(recentEvents.count)",
@@ -187,29 +194,30 @@ struct DashboardView: View {
             )
         }
     }
-    
+
     private var aiBriefingCard: some View {
         VStack(alignment: .leading, spacing: PrivraSpacing.md) {
             HStack(spacing: PrivraSpacing.sm) {
                 Image(systemName: "sparkles")
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(Color.privraAccent)
-                
+
                 Text("Privra AI Insights")
                     .font(.privraHeadline)
                     .foregroundStyle(Color.privraText)
-                
+
                 Spacer()
-                
+
                 Text("LIVE")
                     .font(.privraFootnote)
+                    .tracking(1.0)
                     .foregroundStyle(Color.privraAccent)
                     .padding(.horizontal, PrivraSpacing.sm)
                     .padding(.vertical, 2)
                     .background(Color.privraAccent.opacity(0.15))
                     .clipShape(Capsule())
             }
-            
+
             Text(aiBriefing)
                 .font(.privraBody)
                 .foregroundStyle(Color.privraSecondaryText)
@@ -221,25 +229,20 @@ struct DashboardView: View {
         .clipShape(RoundedRectangle(cornerRadius: PrivraRadius.md, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: PrivraRadius.md, style: .continuous)
-                .stroke(
-                    PrivraGradient.accentBorder(opacity: 0.45),
-                    lineWidth: 1
-                )
+                .stroke(PrivraGradient.accentBorder(opacity: 0.45), lineWidth: 1)
         )
-        .shadow(
-            color: PrivraShadow.card.color,
-            radius: PrivraShadow.card.radius,
-            x: PrivraShadow.card.x,
-            y: PrivraShadow.card.y
-        )
+        .shadow(color: PrivraShadow.card.color, radius: PrivraShadow.card.radius,
+                x: PrivraShadow.card.x, y: PrivraShadow.card.y)
+        .shadow(color: PrivraShadow.cardAmbient.color, radius: PrivraShadow.cardAmbient.radius,
+                x: PrivraShadow.cardAmbient.x, y: PrivraShadow.cardAmbient.y)
     }
-    
+
     private var recentAlertsSection: some View {
         VStack(alignment: .leading, spacing: PrivraSpacing.md) {
             Text("Recent Events")
                 .font(.privraTitle)
                 .foregroundStyle(Color.privraText)
-            
+
             if recentEvents.isEmpty {
                 EmptyStateView(
                     title: "No Recent Events",
@@ -257,15 +260,15 @@ struct DashboardView: View {
             }
         }
     }
-    
+
     // MARK: - Data Methods
-    
+
     private func refreshData() {
         apps = graph.queryApps()
         permissions = graph.allPermissions()
         recentEvents = graph.recentEvents(limit: 5)
     }
-    
+
     private func generateAIBriefing() {
         let explainer = TemplateExplainer.shared
         if let highRiskPerm = permissions.first(where: { $0.riskLevel == PrivacyRisk.high.rawValue }) {
@@ -284,7 +287,7 @@ private struct DashboardStatCard: View {
     let value: String
     let icon: String
     let tint: Color
-    
+
     var body: some View {
         VStack(alignment: .leading, spacing: PrivraSpacing.md) {
             HStack {
@@ -296,12 +299,13 @@ private struct DashboardStatCard: View {
                     .clipShape(RoundedRectangle(cornerRadius: PrivraRadius.sm, style: .continuous))
                 Spacer()
             }
-            
+
             VStack(alignment: .leading, spacing: PrivraSpacing.xs) {
                 Text(value)
                     .font(.system(size: 32, weight: .bold, design: .rounded))
+                    .monospacedDigit()
                     .foregroundStyle(Color.privraText)
-                
+
                 Text(title)
                     .font(.privraCaption)
                     .foregroundStyle(Color.privraSecondaryText)
@@ -316,7 +320,7 @@ private struct DashboardStatCard: View {
 @MainActor
 private struct RecentEventRow: View {
     let event: PrivacyEvent
-    
+
     var body: some View {
         HStack(spacing: PrivraSpacing.md) {
             Image(systemName: event.type.systemSymbol)
@@ -325,12 +329,12 @@ private struct RecentEventRow: View {
                 .frame(width: 36, height: 36)
                 .background(riskColor(for: event.risk).opacity(0.15))
                 .clipShape(Circle())
-            
+
             VStack(alignment: .leading, spacing: 2) {
                 Text(event.title)
                     .font(.privraBody)
                     .foregroundStyle(Color.privraText)
-                
+
                 if !event.detail.isEmpty {
                     Text(event.detail)
                         .font(.privraSubbody)
@@ -338,20 +342,22 @@ private struct RecentEventRow: View {
                         .lineLimit(1)
                 }
             }
-            
+
             Spacer()
-            
+
             VStack(alignment: .trailing, spacing: 4) {
                 Text(event.risk.label)
                     .font(.privraFootnote)
+                    .tracking(0.5)
                     .foregroundStyle(riskColor(for: event.risk))
                     .padding(.horizontal, PrivraSpacing.sm)
                     .padding(.vertical, 2)
                     .background(riskColor(for: event.risk).opacity(0.15))
                     .clipShape(Capsule())
-                
+
                 Text(event.timestamp.formatted(date: .omitted, time: .shortened))
                     .font(.privraFootnote)
+                    .monospacedDigit()
                     .foregroundStyle(Color.privraSecondaryText)
             }
         }
@@ -359,7 +365,7 @@ private struct RecentEventRow: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .privraCard()
     }
-    
+
     private func riskColor(for risk: PrivacyRisk) -> Color {
         switch risk {
         case .low: return .privraLowRisk

@@ -43,6 +43,7 @@ struct PermissionsView: View {
                         Text(isScanning ? "Scanning..." : "Scan Permissions")
                     }
                 }
+                .buttonStyle(PrivraButtonStyle())
                 .disabled(isScanning)
             }
             .padding()
@@ -51,7 +52,9 @@ struct PermissionsView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack {
                     ForEach(categories, id: \.self) { cat in
-                        Button(action: { selectedCategory = cat }) {
+                        Button(action: {
+                            withAnimation(PrivraAnimation.stateChange) { selectedCategory = cat }
+                        }) {
                             Text(cat)
                                 .font(.privraCaption)
                                 .padding(.horizontal, 12)
@@ -60,7 +63,7 @@ struct PermissionsView: View {
                                 .foregroundStyle(selectedCategory == cat ? Color.black : Color.privraText)
                                 .clipShape(Capsule())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(PrivraButtonStyle())
                     }
                 }
                 .padding(.horizontal)
@@ -116,7 +119,7 @@ struct PermissionsView: View {
             
             // Expandable AI Explanation
             Button(action: {
-                withAnimation {
+                withAnimation(PrivraAnimation.stateChange) {
                     expandedPermissionId = (expandedPermissionId == perm.id ? nil : perm.id)
                 }
             }) {
@@ -128,7 +131,7 @@ struct PermissionsView: View {
                         .foregroundStyle(Color.privraAccent)
                 }
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PrivraButtonStyle())
             
             if expandedPermissionId == perm.id {
                 Text(TemplateExplainer.shared.explainPermission(service: perm.tccService, appName: perm.app?.name ?? "This app"))

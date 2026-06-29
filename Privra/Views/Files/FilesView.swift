@@ -75,6 +75,7 @@ struct FilesView: View {
                         Text(monitor.isMonitoring ? "Scanning..." : "Scan Now")
                     }
                 }
+                .buttonStyle(PrivraButtonStyle())
                 .disabled(monitor.isMonitoring)
             }
             .padding()
@@ -116,7 +117,7 @@ struct FilesView: View {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundStyle(Color.privraSecondaryText)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PrivraButtonStyle())
                 }
             }
             .padding(PrivraSpacing.sm)
@@ -129,7 +130,9 @@ struct FilesView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: PrivraSpacing.sm) {
                     ForEach(categories, id: \.self) { cat in
-                        Button(action: { selectedCategory = cat }) {
+                        Button(action: {
+                            withAnimation(PrivraAnimation.stateChange) { selectedCategory = cat }
+                        }) {
                             Text(cat)
                                 .font(.privraCaption)
                                 .padding(.horizontal, 14)
@@ -138,7 +141,7 @@ struct FilesView: View {
                                 .foregroundStyle(selectedCategory == cat ? Color.black : Color.privraText)
                                 .clipShape(Capsule())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(PrivraButtonStyle())
                     }
                 }
                 .padding(.horizontal)
@@ -186,6 +189,7 @@ struct FilesView: View {
             }
             Text(value)
                 .font(.privraTitle)
+                .monospacedDigit()
                 .foregroundStyle(Color.privraText)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -237,7 +241,7 @@ struct FilesView: View {
                             .font(.system(size: 11))
                             .foregroundStyle(Color.privraAccent)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PrivraButtonStyle())
                     .help("Reveal in Finder")
                 }
             }
@@ -255,6 +259,7 @@ struct FilesView: View {
                 
                 Text(formattedDate(event.timestamp))
                     .font(.privraFootnote)
+                    .monospacedDigit()
                     .foregroundStyle(Color.privraSecondaryText)
             }
         }

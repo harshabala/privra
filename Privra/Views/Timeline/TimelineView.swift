@@ -35,6 +35,7 @@ struct TimelineView: View {
                 Button(action: { timelineAgent.startMonitoring() }) {
                     Label("Start Live Feed", systemImage: "dot.radiowaves.left.and.right")
                 }
+                .buttonStyle(PrivraButtonStyle())
             }
             .padding()
             
@@ -62,6 +63,8 @@ struct TimelineView: View {
                             eventRow(event)
                         }
                     }
+                    .animation(PrivraAnimation.stateChange, value: selectedSeverity)
+                    .animation(PrivraAnimation.stateChange, value: searchText)
                     .padding()
                 }
             }
@@ -85,7 +88,7 @@ struct TimelineView: View {
                 HStack {
                     Text(event.title).font(.privraTitle).foregroundStyle(Color.privraText)
                     Spacer()
-                    Text(event.timestamp, style: .time).font(.privraCaption).foregroundStyle(Color.privraSecondaryText)
+                    Text(event.timestamp, style: .time).font(.privraCaption).monospacedDigit().foregroundStyle(Color.privraSecondaryText)
                 }
                 Text(event.detail).font(.privraBody).foregroundStyle(Color.privraSecondaryText)
                 if !event.appName.isEmpty {

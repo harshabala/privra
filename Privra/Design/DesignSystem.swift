@@ -2,7 +2,7 @@
 //  DesignSystem.swift
 //  Privra
 //
-//  Design tokens: colors, typography, spacing, and radius values.
+//  Design tokens: colors, typography, spacing, radius, shadows, animation, and gradients.
 //  All colors reference named color assets in Assets.xcassets/Colors/
 //
 
@@ -80,9 +80,12 @@ struct PrivraRadius {
 // MARK: - Shadow Tokens
 
 struct PrivraShadow {
-    static let subtle  = Shadow(color: .black.opacity(0.20), radius: 4,  x: 0, y: 2)
-    static let card    = Shadow(color: .black.opacity(0.30), radius: 12, x: 0, y: 4)
-    static let elevated = Shadow(color: .black.opacity(0.45), radius: 24, x: 0, y: 8)
+    /// Close, crisp shadow layer — defines edge
+    static let subtle      = Shadow(color: .black.opacity(0.18), radius: 4,  x: 0, y: 2)
+    static let card        = Shadow(color: .black.opacity(0.28), radius: 4,  x: 0, y: 2)
+    /// Diffuse ambient layer — pairs with card for two-layer depth
+    static let cardAmbient = Shadow(color: .black.opacity(0.16), radius: 16, x: 0, y: 6)
+    static let elevated    = Shadow(color: .black.opacity(0.45), radius: 24, x: 0, y: 8)
 
     struct Shadow {
         let color: Color
@@ -92,26 +95,48 @@ struct PrivraShadow {
     }
 }
 
+// MARK: - Animation Tokens
+
+struct PrivraAnimation {
+    /// Spring for gesture-driven or interruptible motion (button press/release, drag)
+    static let interactive = Animation.spring(response: 0.2, dampingFraction: 0.7)
+    /// Easing for system state changes (filter flip, selection change) — 220ms ease-in-out
+    static let stateChange = Animation.easeInOut(duration: 0.22)
+    /// Easing for content appearing — ease-out so it decelerates into place
+    static let entrance    = Animation.easeOut(duration: 0.25)
+    /// Easing for content disappearing — ease-in so it accelerates out
+    static let exit        = Animation.easeIn(duration: 0.20)
+}
+
+// MARK: - Button Style
+
+/// Standard Privra press style — 0.97 scale with spring, applied to every interactive Button.
+struct PrivraButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
+            .animation(PrivraAnimation.interactive, value: configuration.isPressed)
+    }
+}
+
 // MARK: - Gradient Tokens
 
 struct PrivraGradient {
     /// Subtle depth gradient — dark slate drifts toward a cooler violet tinge (135°).
-    /// Use on large hero/header backgrounds. Should read as "almost flat" at normal viewing distance.
     static let background = LinearGradient(
         colors: [
-            Color(red: 0.043, green: 0.055, blue: 0.094),   // oklch(0.13 0.015 250) #0B0E18
-            Color(red: 0.055, green: 0.063, blue: 0.129)    // oklch(0.16 0.018 265) #0E1021
+            Color(red: 0.043, green: 0.055, blue: 0.094),
+            Color(red: 0.055, green: 0.063, blue: 0.129)
         ],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )
 
     /// Accent gradient — periwinkle blue fades toward blue-teal (calm -30° hue shift).
-    /// Use on primary CTA buttons, feature card headers, and the AI insights accent bar.
     static let accent = LinearGradient(
         colors: [
-            Color(red: 0.482, green: 0.604, blue: 0.910),   // oklch(0.76 0.16 245) #7B9AE8
-            Color(red: 0.353, green: 0.659, blue: 0.882)    // oklch(0.78 0.17 215) #5AA8E1
+            Color(red: 0.482, green: 0.604, blue: 0.910),
+            Color(red: 0.353, green: 0.659, blue: 0.882)
         ],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
@@ -133,20 +158,31 @@ struct PrivraGradient {
 // MARK: - ViewModifier helpers
 
 extension View {
-    /// Applies the standard Privra card style
+    /// Standard Privra card — surface background, continuous corners, semi-transparent border,
+    /// and two-layer shadow (close crisp + diffuse ambient) with a single downward light source.
     func privraCard() -> some View {
         self
             .background(Color.privraSurface)
             .clipShape(RoundedRectangle(cornerRadius: PrivraRadius.md, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: PrivraRadius.md, style: .continuous)
+                    .stroke(Color.white.opacity(0.06), lineWidth: 1)
+            )
             .shadow(
                 color: PrivraShadow.card.color,
                 radius: PrivraShadow.card.radius,
                 x: PrivraShadow.card.x,
                 y: PrivraShadow.card.y
             )
+            .shadow(
+                color: PrivraShadow.cardAmbient.color,
+                radius: PrivraShadow.cardAmbient.radius,
+                x: PrivraShadow.cardAmbient.x,
+                y: PrivraShadow.cardAmbient.y
+            )
     }
 
-    /// Applies the Privra glass surface (for overlapping UI)
+    /// Privra glass surface (for overlapping UI)
     func privraGlass() -> some View {
         self
             .background(.ultraThinMaterial)
