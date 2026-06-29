@@ -10,6 +10,7 @@ import AppKit
 
 @MainActor
 struct OnboardingView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding: Bool = false
     @Environment(\.dismiss) private var dismiss
     @State private var currentStep: Int = 0
@@ -37,7 +38,7 @@ struct OnboardingView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .animation(.easeInOut(duration: 0.3), value: currentStep)
+                .animation(PrivraMotion.animation(.easeInOut(duration: 0.3), reduceMotion: reduceMotion), value: currentStep)
 
                 // Footer Navigation
                 footerView
@@ -228,7 +229,7 @@ struct OnboardingView: View {
                     Capsule()
                         .fill(currentStep == index ? Color.privraAccent : Color.privraSecondaryText.opacity(0.3))
                         .frame(width: currentStep == index ? 24 : 8, height: 8)
-                        .animation(.spring(), value: currentStep)
+                        .animation(PrivraMotion.animation(.spring(), reduceMotion: reduceMotion), value: currentStep)
                 }
             }
 
@@ -238,7 +239,7 @@ struct OnboardingView: View {
             HStack(spacing: PrivraSpacing.md) {
                 if currentStep > 0 {
                     Button("Back") {
-                        withAnimation {
+                        withAnimation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion)) {
                             currentStep -= 1
                         }
                     }
@@ -249,7 +250,7 @@ struct OnboardingView: View {
 
                 if currentStep < 2 {
                     Button {
-                        withAnimation {
+                        withAnimation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion)) {
                             currentStep += 1
                         }
                     } label: {

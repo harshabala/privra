@@ -10,6 +10,7 @@ import SwiftUI
 
 @MainActor
 struct PermissionsView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var graph = PrivacyKnowledgeGraph.shared
     @State private var permissions: [PermissionRecord] = []
     @State private var selectedCategory: String = "All"
@@ -53,7 +54,7 @@ struct PermissionsView: View {
                 HStack {
                     ForEach(categories, id: \.self) { cat in
                         Button(action: {
-                            withAnimation(PrivraAnimation.stateChange) { selectedCategory = cat }
+                            withAnimation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion)) { selectedCategory = cat }
                         }) {
                             Text(cat)
                                 .font(.privraCaption)
@@ -119,7 +120,7 @@ struct PermissionsView: View {
             
             // Expandable AI Explanation
             Button(action: {
-                withAnimation(PrivraAnimation.stateChange) {
+                withAnimation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion)) {
                     expandedPermissionId = (expandedPermissionId == perm.id ? nil : perm.id)
                 }
             }) {

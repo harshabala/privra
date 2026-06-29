@@ -3,6 +3,7 @@ import AppKit
 
 @MainActor
 struct AppsView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var graph = PrivacyKnowledgeGraph.shared
     @State private var apps: [AppRecord] = []
     @State private var searchText = ""
@@ -61,8 +62,8 @@ struct AppsView: View {
                             .contentShape(Rectangle())
                             .tag(app)
                     }
-                    .animation(PrivraAnimation.stateChange, value: filter)
-                    .animation(PrivraAnimation.stateChange, value: searchText)
+                    .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: filter)
+                    .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: searchText)
                 }
             }
             .navigationTitle("Applications")
@@ -129,7 +130,7 @@ struct AppsView: View {
         Task {
             isScanning = true
             _ = await AppInventoryAgent.shared.scanInstalledApps()
-            withAnimation(PrivraAnimation.stateChange) { refreshApps() }
+            withAnimation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion)) { refreshApps() }
             isScanning = false
         }
     }

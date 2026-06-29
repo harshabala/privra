@@ -10,6 +10,7 @@ import AppKit
 
 @MainActor
 struct FilesView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var monitor = FileMonitorAgent.shared
     @State private var selectedCategory: String = "All"
     @State private var searchText: String = ""
@@ -131,7 +132,7 @@ struct FilesView: View {
                 HStack(spacing: PrivraSpacing.sm) {
                     ForEach(categories, id: \.self) { cat in
                         Button(action: {
-                            withAnimation(PrivraAnimation.stateChange) { selectedCategory = cat }
+                            withAnimation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion)) { selectedCategory = cat }
                         }) {
                             Text(cat)
                                 .font(.privraCaption)

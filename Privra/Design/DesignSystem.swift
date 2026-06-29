@@ -108,6 +108,20 @@ struct PrivraAnimation {
     static let exit        = Animation.easeIn(duration: 0.20)
 }
 
+// MARK: - Motion Helpers
+
+struct PrivraMotion {
+    /// Returns nil (no animation) when reduceMotion is on, so `withAnimation` becomes instant.
+    static func animation(_ base: Animation, reduceMotion: Bool) -> Animation? {
+        reduceMotion ? nil : base
+    }
+
+    /// Returns .identity (instant, no transition) when reduceMotion is on.
+    static func transition(_ base: AnyTransition, reduceMotion: Bool) -> AnyTransition {
+        reduceMotion ? .identity : base
+    }
+}
+
 // MARK: - Button Style
 
 /// Standard Privra press style — 0.97 scale with spring, applied to every interactive Button.

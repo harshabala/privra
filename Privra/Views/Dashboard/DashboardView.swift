@@ -10,6 +10,7 @@ import SwiftUI
 
 @MainActor
 struct DashboardView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var graph = PrivacyKnowledgeGraph.shared
     @ObservedObject private var scanCoordinator = ScanCoordinator.shared
     @State private var apps: [AppRecord] = []
@@ -29,7 +30,7 @@ struct DashboardView: View {
                     Button(action: {
                         Task {
                             await scanCoordinator.runScan()
-                            withAnimation(PrivraAnimation.stateChange) {
+                            withAnimation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion)) {
                                 refreshData()
                                 generateAIBriefing()
                             }
@@ -75,14 +76,14 @@ struct DashboardView: View {
         }
         .background(Color.privraBackground)
         .onAppear {
-            withAnimation(PrivraAnimation.entrance) {
+            withAnimation(PrivraMotion.animation(PrivraAnimation.entrance, reduceMotion: reduceMotion)) {
                 refreshData()
                 generateAIBriefing()
             }
             Task {
                 if scanCoordinator.lastScanDate == nil {
                     await scanCoordinator.runScan()
-                    withAnimation(PrivraAnimation.stateChange) {
+                    withAnimation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion)) {
                         refreshData()
                         generateAIBriefing()
                     }
