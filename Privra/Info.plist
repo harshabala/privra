@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleDisplayName</key>
+    <string>Privra</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIconFile</key>
+    <string></string>
+    <key>CFBundleIconName</key>
+    <string>AppIcon</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.privra.app</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>Privra</string>
+    <key>CFBundlePackageType</key>
+    <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1.0.0</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>Privra inspects running application metadata to evaluate privacy posture.</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>Privra monitors file access events on your Desktop to detect unauthorized document snooping.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Privra checks documents folder activity to alert you when background apps read private files.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Privra monitors downloaded files to protect against risky installers.</string>
+    <key>NSHumanReadableCopyright</key>
+    <string>Copyright © 2026 Privra. All rights reserved.</string>
+    <key>NSNetworkVolumesUsageDescription</key>
+    <string>Privra audits network share access for unauthorized data exfiltration.</string>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>NSSupportsAutomaticGraphicsSwitching</key>
+    <true/>
+</dict>
+</plist>

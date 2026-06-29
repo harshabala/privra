@@ -1,0 +1,726 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0D275F84AB82CB874BE69594 /* PolicyAgentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97FAD78D373A920AA16C758D /* PolicyAgentTests.swift */; };
+		1090F8B891A635338E5F35A7 /* SectionPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62ABBDB13075FA8CBFD73898 /* SectionPlaceholderView.swift */; };
+		1162FAD02272024507992370 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600EFD664FBB93F49655D1C4 /* DesignSystem.swift */; };
+		1D8F0C5249D48EBC022F2F64 /* FoundationModelsExplainerStub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C406D409DFB3EB62FDEFAFC /* FoundationModelsExplainerStub.swift */; };
+		1F8596664E0EDA7145E6CCA4 /* TimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 241E5967B8463EB5ED4D0731 /* TimelineView.swift */; };
+		259A0D2FDD84D772C2D88B33 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 036109E1595DBE7BCF57458A /* NotificationService.swift */; };
+		29933BD6D58B4473994B1D41 /* NavigationRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF505BCFB41534CD88DF7739 /* NavigationRoute.swift */; };
+		2EC01BE56B8844CF0FF94FDB /* AppsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0070984EB37DFA85FAC02F86 /* AppsView.swift */; };
+		3766E4EC173C6A3DF3AC33A9 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93E71C0FE2CC16250A08C1D6 /* ContentView.swift */; };
+		3DA2F37C9524B04B6C233134 /* TemplateExplainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC89C7D2AE358C589ED75F34 /* TemplateExplainer.swift */; };
+		461935A6A3BFCA8E49888516 /* NetworkEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2634E5838B72C2C4CCF3F0BA /* NetworkEvent.swift */; };
+		4697A4863B438EE1DBADA939 /* AppDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31535C2A9158EED36CDD9D4 /* AppDetailView.swift */; };
+		4B1F21B5CB3497A9E671EEDD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D074082833784F077E985FDA /* Assets.xcassets */; };
+		4B5909B1564A88AA8C14358C /* PolicyRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09591BB5B71FAA7BE32AE131 /* PolicyRecord.swift */; };
+		4BE485D7F0B70A6A4896D12A /* NetworkMonitorAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89E59A1E9F6D9F045FD6CE9A /* NetworkMonitorAgent.swift */; };
+		593A1DE4B5F82DFBE5125536 /* NetworkMonitorAgentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BF4B5A897B6BB31ACEB9FDA /* NetworkMonitorAgentTests.swift */; };
+		5E8DDDDE24E06952A4CD4D58 /* ScanCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16C2DF19866D4411D953C24 /* ScanCoordinatorTests.swift */; };
+		616F3530B5F7811344F50FF2 /* PolicyAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E7CAB628F8A1ECEB013FD37 /* PolicyAgent.swift */; };
+		61958148E1A28AF7CA3F8AE1 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 114B340E0B19BF2B7DFA59AD /* SidebarView.swift */; };
+		61D4B9336754C541F1BFB806 /* ExplainerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA960B14212321046E510978 /* ExplainerProtocol.swift */; };
+		657E70297D6C15099EF56F85 /* PrivacyKnowledgeGraph.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9FD6EF2E89791148D17B02C /* PrivacyKnowledgeGraph.swift */; };
+		65EB5FDC474359FF1F5926AD /* ReportExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39C7848503BB9973915DE002 /* ReportExporter.swift */; };
+		670E84A5A618156F6042DB2D /* AppInventoryAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10BB7564710551051694D339 /* AppInventoryAgent.swift */; };
+		6B61165104963D6CB433EF91 /* ExplainerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E01CFCFF7382D9566100A4FD /* ExplainerTests.swift */; };
+		7132027D26792962F8AE3180 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F48E60F3A8FED42A6729567 /* DashboardView.swift */; };
+		715047D2F36A47AD05945926 /* NotificationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E455DA17911F5FB025BBBA6 /* NotificationServiceTests.swift */; };
+		802587EC4857ED8B50206CF4 /* PermissionsAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 717CC0DC7A453C5B708504EA /* PermissionsAgent.swift */; };
+		8804785780C8C1F5188CAE11 /* PrivacyEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0E67DAF666DEDAAF4C8D554 /* PrivacyEvent.swift */; };
+		90183ABDC8C8EE57D8C291C7 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4C62C1F3721628682F6366B /* OnboardingView.swift */; };
+		A75F59BD135484A0A4AAC7A8 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FF54769A64C61892058F262 /* EmptyStateView.swift */; };
+		B21DC176779FA87014ADCF3A /* TimelineAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F4073557BDF5E29ED23EC14 /* TimelineAgent.swift */; };
+		B6221639A6A984CD2E98CAE1 /* PrivraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4AB2E3B633D4F8FAD087A6F /* PrivraApp.swift */; };
+		C294F49199DAA3BAEB5747F4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 491C507961E2E9E526F9D1CC /* SettingsView.swift */; };
+		C63FC4A957EAB776BE1DDA1F /* ScanCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17A571565D7E17A4ED799D14 /* ScanCoordinator.swift */; };
+		C97CE99DF2C3AF93075DA5C5 /* NetworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE0F6CA39A9775DE1782D6C3 /* NetworkView.swift */; };
+		D15F27DFA1DEA9D9CA97CA74 /* TimelineAgentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54C02B6976A2022A3400F2B6 /* TimelineAgentTests.swift */; };
+		D8CD6F10A9B1803C2BFC2D70 /* AgentsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6F119356FB31CBC5F793160 /* AgentsTests.swift */; };
+		E45D387AD830C704DE475794 /* FilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D0471FDF41D73D7B2B2F53A /* FilesView.swift */; };
+		F34B93A98679C5AA722EDFBA /* GraphTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A89348D58D33ED29741D3C31 /* GraphTests.swift */; };
+		F48C6DF3E4EC76DE815A6764 /* FileMonitorAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2901AFD3475F15D05BD7626D /* FileMonitorAgent.swift */; };
+		FB3BF9BE2F70D77165E36FAE /* PermissionRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 892AE17A328C1F9F488AAF66 /* PermissionRecord.swift */; };
+		FBB6C6A3FF5EF865DF7FF41F /* ReportExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 621ED683B812930FEBE3A37C /* ReportExporterTests.swift */; };
+		FBD7F0D61FEF3E2ECF1379C2 /* FileMonitorAgentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 735AB7800A48EA33EFB8B077 /* FileMonitorAgentTests.swift */; };
+		FC3C9B95AE441761A40B7DA5 /* PermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58FC853503FEBB245984216F /* PermissionsView.swift */; };
+		FD4BD73FF61473E482B895E0 /* AppRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5397EADE561BAD27F6BF1E2 /* AppRecord.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9FE6895C3BE5A70AABEC7B29 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B6383C87D2944D7092387230 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1D55D49930B431D2460E516;
+			remoteInfo = Privra;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0070984EB37DFA85FAC02F86 /* AppsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppsView.swift; sourceTree = "<group>"; };
+		036109E1595DBE7BCF57458A /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		09591BB5B71FAA7BE32AE131 /* PolicyRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolicyRecord.swift; sourceTree = "<group>"; };
+		10BB7564710551051694D339 /* AppInventoryAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInventoryAgent.swift; sourceTree = "<group>"; };
+		114B340E0B19BF2B7DFA59AD /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		15D7E53F3D092F213D1759DD /* Privra.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Privra.entitlements; sourceTree = "<group>"; };
+		17A571565D7E17A4ED799D14 /* ScanCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanCoordinator.swift; sourceTree = "<group>"; };
+		1E7CAB628F8A1ECEB013FD37 /* PolicyAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolicyAgent.swift; sourceTree = "<group>"; };
+		1F48E60F3A8FED42A6729567 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		241E5967B8463EB5ED4D0731 /* TimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineView.swift; sourceTree = "<group>"; };
+		2634E5838B72C2C4CCF3F0BA /* NetworkEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkEvent.swift; sourceTree = "<group>"; };
+		2901AFD3475F15D05BD7626D /* FileMonitorAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileMonitorAgent.swift; sourceTree = "<group>"; };
+		2D0471FDF41D73D7B2B2F53A /* FilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilesView.swift; sourceTree = "<group>"; };
+		39C7848503BB9973915DE002 /* ReportExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportExporter.swift; sourceTree = "<group>"; };
+		491C507961E2E9E526F9D1CC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		54C02B6976A2022A3400F2B6 /* TimelineAgentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineAgentTests.swift; sourceTree = "<group>"; };
+		58FC853503FEBB245984216F /* PermissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsView.swift; sourceTree = "<group>"; };
+		5FF54769A64C61892058F262 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		600EFD664FBB93F49655D1C4 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		621ED683B812930FEBE3A37C /* ReportExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportExporterTests.swift; sourceTree = "<group>"; };
+		62ABBDB13075FA8CBFD73898 /* SectionPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionPlaceholderView.swift; sourceTree = "<group>"; };
+		6BF4B5A897B6BB31ACEB9FDA /* NetworkMonitorAgentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitorAgentTests.swift; sourceTree = "<group>"; };
+		6C406D409DFB3EB62FDEFAFC /* FoundationModelsExplainerStub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoundationModelsExplainerStub.swift; sourceTree = "<group>"; };
+		6F4073557BDF5E29ED23EC14 /* TimelineAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineAgent.swift; sourceTree = "<group>"; };
+		717CC0DC7A453C5B708504EA /* PermissionsAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsAgent.swift; sourceTree = "<group>"; };
+		735AB7800A48EA33EFB8B077 /* FileMonitorAgentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileMonitorAgentTests.swift; sourceTree = "<group>"; };
+		892AE17A328C1F9F488AAF66 /* PermissionRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionRecord.swift; sourceTree = "<group>"; };
+		89E59A1E9F6D9F045FD6CE9A /* NetworkMonitorAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitorAgent.swift; sourceTree = "<group>"; };
+		93E71C0FE2CC16250A08C1D6 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		949E9F03FDFADC386747E09F /* PrivraTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PrivraTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		97FAD78D373A920AA16C758D /* PolicyAgentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolicyAgentTests.swift; sourceTree = "<group>"; };
+		9E455DA17911F5FB025BBBA6 /* NotificationServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationServiceTests.swift; sourceTree = "<group>"; };
+		A7AA7AFC5BA34E537FD19D31 /* Privra.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Privra.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A89348D58D33ED29741D3C31 /* GraphTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphTests.swift; sourceTree = "<group>"; };
+		AE0F6CA39A9775DE1782D6C3 /* NetworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkView.swift; sourceTree = "<group>"; };
+		B31535C2A9158EED36CDD9D4 /* AppDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDetailView.swift; sourceTree = "<group>"; };
+		BF505BCFB41534CD88DF7739 /* NavigationRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationRoute.swift; sourceTree = "<group>"; };
+		C16C2DF19866D4411D953C24 /* ScanCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanCoordinatorTests.swift; sourceTree = "<group>"; };
+		C5397EADE561BAD27F6BF1E2 /* AppRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRecord.swift; sourceTree = "<group>"; };
+		CC89C7D2AE358C589ED75F34 /* TemplateExplainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateExplainer.swift; sourceTree = "<group>"; };
+		D074082833784F077E985FDA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D0CC245E47DD5E46FC456854 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E01CFCFF7382D9566100A4FD /* ExplainerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplainerTests.swift; sourceTree = "<group>"; };
+		E0E67DAF666DEDAAF4C8D554 /* PrivacyEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyEvent.swift; sourceTree = "<group>"; };
+		E4AB2E3B633D4F8FAD087A6F /* PrivraApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivraApp.swift; sourceTree = "<group>"; };
+		E4C62C1F3721628682F6366B /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		E6F119356FB31CBC5F793160 /* AgentsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentsTests.swift; sourceTree = "<group>"; };
+		E9FD6EF2E89791148D17B02C /* PrivacyKnowledgeGraph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyKnowledgeGraph.swift; sourceTree = "<group>"; };
+		FA960B14212321046E510978 /* ExplainerProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplainerProtocol.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		02E9FA95324DBFBE02CBEE26 /* Files */ = {
+			isa = PBXGroup;
+			children = (
+				2D0471FDF41D73D7B2B2F53A /* FilesView.swift */,
+			);
+			path = Files;
+			sourceTree = "<group>";
+		};
+		0B0B13436097D3A3CC6E1B01 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				1F48E60F3A8FED42A6729567 /* DashboardView.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		16565613813427E44368EF99 /* Apps */ = {
+			isa = PBXGroup;
+			children = (
+				B31535C2A9158EED36CDD9D4 /* AppDetailView.swift */,
+				0070984EB37DFA85FAC02F86 /* AppsView.swift */,
+			);
+			path = Apps;
+			sourceTree = "<group>";
+		};
+		1B476DA4359B7555CABC61BF /* Timeline */ = {
+			isa = PBXGroup;
+			children = (
+				241E5967B8463EB5ED4D0731 /* TimelineView.swift */,
+			);
+			path = Timeline;
+			sourceTree = "<group>";
+		};
+		1DCD3D1407811910FDFD0BDE /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				AE0F6CA39A9775DE1782D6C3 /* NetworkView.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		296F5C3DD9069959D50C04A6 = {
+			isa = PBXGroup;
+			children = (
+				63D2C8E4088A30ACFE184705 /* Privra */,
+				35ED9A2FF42579BB0D4F3F07 /* PrivraTests */,
+				64AE42C5BF90B0D2D34A115D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		35ED9A2FF42579BB0D4F3F07 /* PrivraTests */ = {
+			isa = PBXGroup;
+			children = (
+				E6F119356FB31CBC5F793160 /* AgentsTests.swift */,
+				E01CFCFF7382D9566100A4FD /* ExplainerTests.swift */,
+				735AB7800A48EA33EFB8B077 /* FileMonitorAgentTests.swift */,
+				A89348D58D33ED29741D3C31 /* GraphTests.swift */,
+				6BF4B5A897B6BB31ACEB9FDA /* NetworkMonitorAgentTests.swift */,
+				9E455DA17911F5FB025BBBA6 /* NotificationServiceTests.swift */,
+				97FAD78D373A920AA16C758D /* PolicyAgentTests.swift */,
+				621ED683B812930FEBE3A37C /* ReportExporterTests.swift */,
+				C16C2DF19866D4411D953C24 /* ScanCoordinatorTests.swift */,
+				54C02B6976A2022A3400F2B6 /* TimelineAgentTests.swift */,
+			);
+			path = PrivraTests;
+			sourceTree = "<group>";
+		};
+		63D2C8E4088A30ACFE184705 /* Privra */ = {
+			isa = PBXGroup;
+			children = (
+				C21263882E406B86271A6F74 /* Agents */,
+				8CB1907F895243F8D36F0310 /* Design */,
+				9422C23F0EC41C0434E2BB54 /* Graph */,
+				C3A63BB5812789D068266800 /* Models */,
+				BB9E0F034C9A14FBAE16F999 /* Navigation */,
+				65BFA85F5049C8BF008446AD /* Services */,
+				91E5494A06A909594652B5C2 /* Views */,
+				D074082833784F077E985FDA /* Assets.xcassets */,
+				93E71C0FE2CC16250A08C1D6 /* ContentView.swift */,
+				D0CC245E47DD5E46FC456854 /* Info.plist */,
+				15D7E53F3D092F213D1759DD /* Privra.entitlements */,
+				E4AB2E3B633D4F8FAD087A6F /* PrivraApp.swift */,
+			);
+			path = Privra;
+			sourceTree = "<group>";
+		};
+		64AE42C5BF90B0D2D34A115D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A7AA7AFC5BA34E537FD19D31 /* Privra.app */,
+				949E9F03FDFADC386747E09F /* PrivraTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		65BFA85F5049C8BF008446AD /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				FA960B14212321046E510978 /* ExplainerProtocol.swift */,
+				6C406D409DFB3EB62FDEFAFC /* FoundationModelsExplainerStub.swift */,
+				036109E1595DBE7BCF57458A /* NotificationService.swift */,
+				39C7848503BB9973915DE002 /* ReportExporter.swift */,
+				17A571565D7E17A4ED799D14 /* ScanCoordinator.swift */,
+				CC89C7D2AE358C589ED75F34 /* TemplateExplainer.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		78D0C6F6FF708B2A3E8EC3C3 /* Permissions */ = {
+			isa = PBXGroup;
+			children = (
+				58FC853503FEBB245984216F /* PermissionsView.swift */,
+			);
+			path = Permissions;
+			sourceTree = "<group>";
+		};
+		813D62502804E0934E428703 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				5FF54769A64C61892058F262 /* EmptyStateView.swift */,
+				62ABBDB13075FA8CBFD73898 /* SectionPlaceholderView.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		840170DA40FC42CC309917DE /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				E4C62C1F3721628682F6366B /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		8CB1907F895243F8D36F0310 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				600EFD664FBB93F49655D1C4 /* DesignSystem.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		91E5494A06A909594652B5C2 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				16565613813427E44368EF99 /* Apps */,
+				0B0B13436097D3A3CC6E1B01 /* Dashboard */,
+				02E9FA95324DBFBE02CBEE26 /* Files */,
+				1DCD3D1407811910FDFD0BDE /* Network */,
+				840170DA40FC42CC309917DE /* Onboarding */,
+				78D0C6F6FF708B2A3E8EC3C3 /* Permissions */,
+				B7166B4C49C767370CB90F02 /* Settings */,
+				813D62502804E0934E428703 /* Shared */,
+				1B476DA4359B7555CABC61BF /* Timeline */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		9422C23F0EC41C0434E2BB54 /* Graph */ = {
+			isa = PBXGroup;
+			children = (
+				E9FD6EF2E89791148D17B02C /* PrivacyKnowledgeGraph.swift */,
+			);
+			path = Graph;
+			sourceTree = "<group>";
+		};
+		B7166B4C49C767370CB90F02 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				491C507961E2E9E526F9D1CC /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		BB9E0F034C9A14FBAE16F999 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				BF505BCFB41534CD88DF7739 /* NavigationRoute.swift */,
+				114B340E0B19BF2B7DFA59AD /* SidebarView.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		C21263882E406B86271A6F74 /* Agents */ = {
+			isa = PBXGroup;
+			children = (
+				10BB7564710551051694D339 /* AppInventoryAgent.swift */,
+				2901AFD3475F15D05BD7626D /* FileMonitorAgent.swift */,
+				89E59A1E9F6D9F045FD6CE9A /* NetworkMonitorAgent.swift */,
+				717CC0DC7A453C5B708504EA /* PermissionsAgent.swift */,
+				1E7CAB628F8A1ECEB013FD37 /* PolicyAgent.swift */,
+				6F4073557BDF5E29ED23EC14 /* TimelineAgent.swift */,
+			);
+			path = Agents;
+			sourceTree = "<group>";
+		};
+		C3A63BB5812789D068266800 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C5397EADE561BAD27F6BF1E2 /* AppRecord.swift */,
+				2634E5838B72C2C4CCF3F0BA /* NetworkEvent.swift */,
+				892AE17A328C1F9F488AAF66 /* PermissionRecord.swift */,
+				09591BB5B71FAA7BE32AE131 /* PolicyRecord.swift */,
+				E0E67DAF666DEDAAF4C8D554 /* PrivacyEvent.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CF28C98DB44138AE9B9FE49D /* PrivraTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 471ACF9061CF9DDEA348195F /* Build configuration list for PBXNativeTarget "PrivraTests" */;
+			buildPhases = (
+				7DCDFFE3079F192A8089D702 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				27F9D2E127BC9AC46086975C /* PBXTargetDependency */,
+			);
+			name = PrivraTests;
+			packageProductDependencies = (
+			);
+			productName = PrivraTests;
+			productReference = 949E9F03FDFADC386747E09F /* PrivraTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E1D55D49930B431D2460E516 /* Privra */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F9B41415AE7980C4463A8D76 /* Build configuration list for PBXNativeTarget "Privra" */;
+			buildPhases = (
+				8D1EC591E8B97EDAA03D6562 /* Sources */,
+				48E5912EBAC581A4A718191F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Privra;
+			packageProductDependencies = (
+			);
+			productName = Privra;
+			productReference = A7AA7AFC5BA34E537FD19D31 /* Privra.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B6383C87D2944D7092387230 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					CF28C98DB44138AE9B9FE49D = {
+						DevelopmentTeam = REPLACE_WITH_YOUR_TEAM_ID;
+						ProvisioningStyle = Automatic;
+					};
+					E1D55D49930B431D2460E516 = {
+						DevelopmentTeam = REPLACE_WITH_YOUR_TEAM_ID;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A8FFBAFBB2C3DC07B7D62497 /* Build configuration list for PBXProject "Privra" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 296F5C3DD9069959D50C04A6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 64AE42C5BF90B0D2D34A115D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E1D55D49930B431D2460E516 /* Privra */,
+				CF28C98DB44138AE9B9FE49D /* PrivraTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		48E5912EBAC581A4A718191F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B1F21B5CB3497A9E671EEDD /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7DCDFFE3079F192A8089D702 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D8CD6F10A9B1803C2BFC2D70 /* AgentsTests.swift in Sources */,
+				6B61165104963D6CB433EF91 /* ExplainerTests.swift in Sources */,
+				FBD7F0D61FEF3E2ECF1379C2 /* FileMonitorAgentTests.swift in Sources */,
+				F34B93A98679C5AA722EDFBA /* GraphTests.swift in Sources */,
+				593A1DE4B5F82DFBE5125536 /* NetworkMonitorAgentTests.swift in Sources */,
+				715047D2F36A47AD05945926 /* NotificationServiceTests.swift in Sources */,
+				0D275F84AB82CB874BE69594 /* PolicyAgentTests.swift in Sources */,
+				FBB6C6A3FF5EF865DF7FF41F /* ReportExporterTests.swift in Sources */,
+				5E8DDDDE24E06952A4CD4D58 /* ScanCoordinatorTests.swift in Sources */,
+				D15F27DFA1DEA9D9CA97CA74 /* TimelineAgentTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8D1EC591E8B97EDAA03D6562 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4697A4863B438EE1DBADA939 /* AppDetailView.swift in Sources */,
+				670E84A5A618156F6042DB2D /* AppInventoryAgent.swift in Sources */,
+				FD4BD73FF61473E482B895E0 /* AppRecord.swift in Sources */,
+				2EC01BE56B8844CF0FF94FDB /* AppsView.swift in Sources */,
+				3766E4EC173C6A3DF3AC33A9 /* ContentView.swift in Sources */,
+				7132027D26792962F8AE3180 /* DashboardView.swift in Sources */,
+				1162FAD02272024507992370 /* DesignSystem.swift in Sources */,
+				A75F59BD135484A0A4AAC7A8 /* EmptyStateView.swift in Sources */,
+				61D4B9336754C541F1BFB806 /* ExplainerProtocol.swift in Sources */,
+				F48C6DF3E4EC76DE815A6764 /* FileMonitorAgent.swift in Sources */,
+				E45D387AD830C704DE475794 /* FilesView.swift in Sources */,
+				1D8F0C5249D48EBC022F2F64 /* FoundationModelsExplainerStub.swift in Sources */,
+				29933BD6D58B4473994B1D41 /* NavigationRoute.swift in Sources */,
+				461935A6A3BFCA8E49888516 /* NetworkEvent.swift in Sources */,
+				4BE485D7F0B70A6A4896D12A /* NetworkMonitorAgent.swift in Sources */,
+				C97CE99DF2C3AF93075DA5C5 /* NetworkView.swift in Sources */,
+				259A0D2FDD84D772C2D88B33 /* NotificationService.swift in Sources */,
+				90183ABDC8C8EE57D8C291C7 /* OnboardingView.swift in Sources */,
+				FB3BF9BE2F70D77165E36FAE /* PermissionRecord.swift in Sources */,
+				802587EC4857ED8B50206CF4 /* PermissionsAgent.swift in Sources */,
+				FC3C9B95AE441761A40B7DA5 /* PermissionsView.swift in Sources */,
+				616F3530B5F7811344F50FF2 /* PolicyAgent.swift in Sources */,
+				4B5909B1564A88AA8C14358C /* PolicyRecord.swift in Sources */,
+				8804785780C8C1F5188CAE11 /* PrivacyEvent.swift in Sources */,
+				657E70297D6C15099EF56F85 /* PrivacyKnowledgeGraph.swift in Sources */,
+				B6221639A6A984CD2E98CAE1 /* PrivraApp.swift in Sources */,
+				65EB5FDC474359FF1F5926AD /* ReportExporter.swift in Sources */,
+				C63FC4A957EAB776BE1DDA1F /* ScanCoordinator.swift in Sources */,
+				1090F8B891A635338E5F35A7 /* SectionPlaceholderView.swift in Sources */,
+				C294F49199DAA3BAEB5747F4 /* SettingsView.swift in Sources */,
+				61958148E1A28AF7CA3F8AE1 /* SidebarView.swift in Sources */,
+				3DA2F37C9524B04B6C233134 /* TemplateExplainer.swift in Sources */,
+				B21DC176779FA87014ADCF3A /* TimelineAgent.swift in Sources */,
+				1F8596664E0EDA7145E6CCA4 /* TimelineView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		27F9D2E127BC9AC46086975C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1D55D49930B431D2460E516 /* Privra */;
+			targetProxy = 9FE6895C3BE5A70AABEC7B29 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3FCE6AF431FAE0BA76E20DDA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_NAME = PrivraTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Privra.app/Contents/MacOS/Privra";
+			};
+			name = Release;
+		};
+		56E3307F010C3EEED47FECE9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = REPLACE_WITH_YOUR_TEAM_ID;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_SWIFT_FLAGS = "";
+				PRODUCT_BUNDLE_IDENTIFIER = com.privra.Privra;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		63440E90E051979200C5C4AA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_NAME = PrivraTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Privra.app/Contents/MacOS/Privra";
+			};
+			name = Debug;
+		};
+		D0D5605E124230320C8D5D3F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = REPLACE_WITH_YOUR_TEAM_ID;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OTHER_SWIFT_FLAGS = "";
+				PRODUCT_BUNDLE_IDENTIFIER = com.privra.Privra;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		EC37E9C84D2596AE665AB1C8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Privra/Privra.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Privra/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_NAME = Privra;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		F5E053BE5E3CC0D257949CA3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Privra/Privra.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Privra/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_NAME = Privra;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		471ACF9061CF9DDEA348195F /* Build configuration list for PBXNativeTarget "PrivraTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63440E90E051979200C5C4AA /* Debug */,
+				3FCE6AF431FAE0BA76E20DDA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A8FFBAFBB2C3DC07B7D62497 /* Build configuration list for PBXProject "Privra" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				56E3307F010C3EEED47FECE9 /* Debug */,
+				D0D5605E124230320C8D5D3F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F9B41415AE7980C4463A8D76 /* Build configuration list for PBXNativeTarget "Privra" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC37E9C84D2596AE665AB1C8 /* Debug */,
+				F5E053BE5E3CC0D257949CA3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B6383C87D2944D7092387230 /* Project object */;
+}
