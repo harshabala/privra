@@ -21,12 +21,14 @@ jobs:
           xcode-version: '16'
 
       - name: Run Tests
-        run: xcodebuild test -project Privra.xcodeproj -scheme Privra -destination 'platform=macOS'
+        run: xcodebuild test -project Privra.xcodeproj -scheme Privra -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY=""
 
       - name: Create Archive & DMG Installer
+        if: github.event_name != 'pull_request'
         run: ./scripts/build_dmg.sh
 
       - name: Upload DMG Artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: Privra-Installer
