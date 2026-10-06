@@ -126,15 +126,19 @@ struct PrivraAnimation {
 // MARK: - Motion Helpers
 
 struct PrivraMotion {
-    static let emptyStateTransition = AnyTransition.asymmetric(
-        insertion: .opacity.combined(with: .offset(y: 8)),
-        removal: .opacity
-    )
+    static var emptyStateTransition: AnyTransition {
+        AnyTransition.asymmetric(
+            insertion: .opacity.combined(with: .offset(y: 8)),
+            removal: .opacity
+        )
+    }
 
-    static let inspectorTransition = AnyTransition.asymmetric(
-        insertion: .move(edge: .trailing).combined(with: .opacity),
-        removal: .opacity
-    )
+    static var inspectorTransition: AnyTransition {
+        AnyTransition.asymmetric(
+            insertion: .move(edge: .trailing).combined(with: .opacity),
+            removal: .opacity
+        )
+    }
 
     static func animation(_ base: Animation, reduceMotion: Bool) -> Animation? {
         reduceMotion ? nil : base
