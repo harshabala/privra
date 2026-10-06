@@ -18,33 +18,17 @@ final class LocalLLMService: ObservableObject {
     private init() {}
     
     func checkAvailability() async -> Bool {
-        // Ping local Ollama endpoint
-        if let ollamaURL = URL(string: "http://localhost:11434/api/tags") {
-            var request = URLRequest(url: ollamaURL)
-            request.timeoutInterval = 2.0
-            if let (_, response) = try? await URLSession.shared.data(for: request),
-               let httpResponse = response as? HTTPURLResponse,
-               (200...299).contains(httpResponse.statusCode) {
-                self.activeEndpoint = .ollama
-                self.isAvailable = true
-                return true
-            }
+        if await ping("http://localhost:11434/api/tags") {
+            activeEndpoint = .ollama
+            isAvailable = true
+            return true
         }
-        
-        // Ping local OpenAI-compatible endpoint (LM Studio / MLX)
-        if let openAIURL = URL(string: "http://localhost:1234/v1/models") {
-            var request = URLRequest(url: openAIURL)
-            request.timeoutInterval = 2.0
-            if let (_, response) = try? await URLSession.shared.data(for: request),
-               let httpResponse = response as? HTTPURLResponse,
-               (200...299).contains(httpResponse.statusCode) {
-                self.activeEndpoint = .openAICompatible
-                self.isAvailable = true
-                return true
-            }
+        if await ping("http://localhost:1234/v1/models") {
+            activeEndpoint = .openAICompatible
+            isAvailable = true
+            return true
         }
-        
-        self.isAvailable = false
+        isAvailable = false
         return false
     }
     
@@ -91,30 +75,11 @@ final class LocalLLMService: ObservableObject {
     }
     
     private func queryOllama(prompt: String) async -> String? {
-        guard let url = URL(string: "http://localhost:11434/api/generate") else { return nil }
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.timeoutInterval = 10.0
-        
         let payload = OllamaRequestPayload(model: activeModelName, prompt: prompt, stream: false)
-        guard let bodyData = try? JSONEncoder().encode(payload) else { return nil }
-        request.httpBody = bodyData
-        
-        do {
-            let (data, response) = try await URLSession.shared.data(for: request)
-            guard let httpResponse = response as? HTTPURLResponse,
-                  (200...299).contains(httpResponse.statusCode) else {
-                return nil
-            }
-            let decoded = try JSONDecoder().decode(OllamaResponsePayload.self, from: data)
-            if let text = decoded.response?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
-                return text
-            }
-            return nil
-        } catch {
-            return nil
-        }
+        guard let data = await postJSON("http://localhost:11434/api/generate", payload: payload) else { return nil }
+        let decoded = try? JSONDecoder().decode(OllamaResponsePayload.self, from: data)
+        let text = decoded?.response?.trimmingCharacters(in: .whitespacesAndNewlines)
+        return (text?.isEmpty == false) ? text : nil
     }
     
     private struct OpenAIMessage: Encodable, Sendable {
@@ -140,12 +105,6 @@ final class LocalLLMService: ObservableObject {
     }
     
     private func queryOpenAICompatible(prompt: String) async -> String? {
-        guard let url = URL(string: "http://localhost:1234/v1/chat/completions") else { return nil }
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.timeoutInterval = 10.0
-        
         let payload = OpenAIRequestPayload(
             model: activeModelName,
             messages: [
@@ -155,22 +114,32 @@ final class LocalLLMService: ObservableObject {
             temperature: 0.3,
             stream: false
         )
-        guard let bodyData = try? JSONEncoder().encode(payload) else { return nil }
+        guard let data = await postJSON("http://localhost:1234/v1/chat/completions", payload: payload) else { return nil }
+        let decoded = try? JSONDecoder().decode(OpenAIResponsePayload.self, from: data)
+        let text = decoded?.choices?.first?.message?.content?.trimmingCharacters(in: .whitespacesAndNewlines)
+        return (text?.isEmpty == false) ? text : nil
+    }
+
+    private func ping(_ urlString: String) async -> Bool {
+        guard let url = URL(string: urlString) else { return false }
+        var request = URLRequest(url: url)
+        request.timeoutInterval = 2.0
+        guard let (_, response) = try? await URLSession.shared.data(for: request),
+              let httpResponse = response as? HTTPURLResponse else { return false }
+        return (200...299).contains(httpResponse.statusCode)
+    }
+
+    private func postJSON<T: Encodable>(_ urlString: String, payload: T) async -> Data? {
+        guard let url = URL(string: urlString),
+              let bodyData = try? JSONEncoder().encode(payload) else { return nil }
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.timeoutInterval = 10.0
         request.httpBody = bodyData
-        
-        do {
-            let (data, response) = try await URLSession.shared.data(for: request)
-            guard let httpResponse = response as? HTTPURLResponse,
-                  (200...299).contains(httpResponse.statusCode) else {
-                return nil
-            }
-            let decoded = try JSONDecoder().decode(OpenAIResponsePayload.self, from: data)
-            if let text = decoded.choices?.first?.message?.content?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
-                return text
-            }
-            return nil
-        } catch {
-            return nil
-        }
+        guard let (data, response) = try? await URLSession.shared.data(for: request),
+              let httpResponse = response as? HTTPURLResponse,
+              (200...299).contains(httpResponse.statusCode) else { return nil }
+        return data
     }
 }

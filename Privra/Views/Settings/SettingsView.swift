@@ -21,7 +21,7 @@ struct SettingsView: View {
     @AppStorage("isDarkMode") private var isDarkMode: Bool = true
 
     @State private var showClearConfirmation: Bool = false
-    @State private var hasFullDiskAccess: Bool = FileManager.default.isReadableFile(atPath: "/Library/Application Support/com.apple.TCC/TCC.db")
+    @State private var hasFullDiskAccess: Bool = PermissionsAgent.shared.checkFullDiskAccess()
 
     var body: some View {
         ZStack {
@@ -122,7 +122,7 @@ struct SettingsView: View {
                                 }
                             } icon: {
                                 Image(systemName: "paintpalette.fill")
-                                    .foregroundStyle(Color(red: 0.68, green: 0.32, blue: 1.00))
+                                    .foregroundStyle(Color.privraTimelineTint)
                                     .frame(width: 22)
                             }
                             Spacer()
@@ -355,11 +355,11 @@ struct SettingsView: View {
     }
 
     private func checkFullDiskAccess() {
-        hasFullDiskAccess = FileManager.default.isReadableFile(atPath: "/Library/Application Support/com.apple.TCC/TCC.db")
+        hasFullDiskAccess = PermissionsAgent.shared.checkFullDiskAccess()
     }
 
     private func openSystemSettingsForFullDiskAccess() {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
+        if let url = PermissionsAgent.fullDiskAccessSettingsURL {
             NSWorkspace.shared.open(url)
         }
     }

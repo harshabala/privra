@@ -28,6 +28,32 @@ struct NetworkConnectionMetadata: Sendable {
     let localAddress: String
 }
 
+private let ignoredRemoteAddresses: Set<String> = ["*", "127.0.0.1", "localhost", "::1", ""]
+
+private let trackerSignatures: [(needle: String, category: String)] = [
+    ("google-analytics.com", "Analytics"),
+    ("googletagmanager.com", "Analytics"),
+    ("mixpanel.com", "Analytics"),
+    ("segment.io", "Analytics"),
+    ("segment.com", "Analytics"),
+    ("amplitude.com", "Analytics"),
+    ("flurry.com", "Analytics"),
+    ("crashlytics.com", "Crash Reporting"),
+    ("sentry.io", "Crash Reporting"),
+    ("bugsnag.com", "Crash Reporting"),
+    ("apptigent.com", "Telemetry"),
+    ("appdynamics.com", "Telemetry"),
+    ("datadoghq.com", "Telemetry"),
+    ("datadog.com", "Telemetry"),
+    ("doubleclick.net", "Advertising"),
+    ("googleadservices.com", "Advertising"),
+    ("appsflyer.com", "Advertising"),
+    ("adjust.com", "Advertising"),
+    ("branch.io", "Advertising"),
+    ("facebook.com", "Social Tracker"),
+    ("graph.facebook.com", "Social Tracker")
+]
+
 // MARK: - NetworkMonitorAgent
 
 @MainActor
@@ -258,7 +284,7 @@ final class NetworkMonitorAgent: ObservableObject {
         var updatedEvents: [NetworkEvent] = []
         
         for conn in connections {
-            if conn.remoteAddress == "*" || conn.remoteAddress == "127.0.0.1" || conn.remoteAddress == "localhost" || conn.remoteAddress == "::1" || conn.remoteAddress.isEmpty {
+            if ignoredRemoteAddresses.contains(conn.remoteAddress) {
                 continue
             }
             
@@ -316,27 +342,7 @@ final class NetworkMonitorAgent: ObservableObject {
     
     nonisolated func identifyTracker(domain: String) -> String? {
         let lower = domain.lowercased()
-        
-        if lower.contains("google-analytics.com") || lower.contains("googletagmanager.com") { return "Analytics" }
-        if lower.contains("mixpanel.com") { return "Analytics" }
-        if lower.contains("segment.io") || lower.contains("segment.com") { return "Analytics" }
-        if lower.contains("amplitude.com") { return "Analytics" }
-        if lower.contains("flurry.com") { return "Analytics" }
-        
-        if lower.contains("crashlytics.com") { return "Crash Reporting" }
-        if lower.contains("sentry.io") { return "Crash Reporting" }
-        if lower.contains("bugsnag.com") { return "Crash Reporting" }
-        
-        if lower.contains("apptigent.com") { return "Telemetry" }
-        if lower.contains("appdynamics.com") { return "Telemetry" }
-        if lower.contains("datadoghq.com") || lower.contains("datadog.com") { return "Telemetry" }
-        if lower.contains("newrelic.com") { return "Telemetry" }
-        
-        if lower.contains("doubleclick.net") || lower.contains("googleadservices.com") { return "Advertising" }
-        if lower.contains("appsflyer.com") || lower.contains("adjust.com") || lower.contains("branch.io") { return "Advertising" }
-        if lower.contains("facebook.com") || lower.contains("graph.facebook.com") { return "Social Tracker" }
-        
-        return nil
+        return trackerSignatures.first { lower.contains($0.needle) }?.category
     }
     
     // MARK: - Sample Seeding for Rich UI

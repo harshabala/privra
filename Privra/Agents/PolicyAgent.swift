@@ -459,8 +459,10 @@ final class PolicyAgent: ObservableObject {
         
         let context = PrivacyKnowledgeGraph.shared.context
         let bundleId = app.bundleId
-        let allRecords = (try? context.fetch(FetchDescriptor<PolicyRecord>())) ?? []
-        let existingRecord = allRecords.first(where: { $0.appBundleId == bundleId })
+        let descriptor = FetchDescriptor<PolicyRecord>(
+            predicate: #Predicate { $0.appBundleId == bundleId }
+        )
+        let existingRecord = (try? context.fetch(descriptor))?.first
         
         let record: PolicyRecord
         if let existing = existingRecord {
