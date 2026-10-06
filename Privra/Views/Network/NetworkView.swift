@@ -134,13 +134,7 @@ struct NetworkView: View {
                         actionTitle: "Scan Now",
                         action: { scanNetwork() }
                     )
-                    .transition(PrivraMotion.transition(
-                        .asymmetric(
-                            insertion: .opacity.combined(with: .offset(y: 8)),
-                            removal: .opacity
-                        ),
-                        reduceMotion: reduceMotion
-                    ))
+                    .transition(PrivraMotion.emptyState(reduceMotion: reduceMotion))
                     Spacer()
                 } else {
                     List(filteredEvents, selection: $selectedEvent) { event in
@@ -150,13 +144,7 @@ struct NetworkView: View {
                     }
                     .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: selectedFilter)
                     .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: searchText)
-                    .transition(PrivraMotion.transition(
-                        .asymmetric(
-                            insertion: .opacity.combined(with: .offset(y: 8)),
-                            removal: .opacity
-                        ),
-                        reduceMotion: reduceMotion
-                    ))
+                    .transition(PrivraMotion.emptyState(reduceMotion: reduceMotion))
                 }
             }
             .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: filteredEvents.isEmpty)
@@ -168,7 +156,7 @@ struct NetworkView: View {
             if let selectedEvent = selectedEvent {
                 NetworkEventInspectorView(event: selectedEvent)
                     .frame(minWidth: 300)
-                    .transition(PrivraMotion.transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity), reduceMotion: reduceMotion))
+                    .transition(PrivraMotion.inspector(reduceMotion: reduceMotion))
             } else {
                 EmptyStateView(
                     title: "Select an Event",

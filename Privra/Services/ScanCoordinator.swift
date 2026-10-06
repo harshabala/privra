@@ -7,7 +7,6 @@
 
 import Foundation
 import SwiftUI
-import Combine
 
 extension Notification.Name {
     static let privraDidTriggerScan = Notification.Name("privraDidTriggerScan")

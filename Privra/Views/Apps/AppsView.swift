@@ -55,13 +55,7 @@ struct AppsView: View {
                 if filteredApps.isEmpty {
                     Spacer()
                     EmptyStateView(title: "No Apps Found", subtitle: "Click Scan Apps to discover applications.", systemImage: "app.dashed")
-                        .transition(PrivraMotion.transition(
-                            .asymmetric(
-                                insertion: .opacity.combined(with: .offset(y: 8)),
-                                removal: .opacity
-                            ),
-                            reduceMotion: reduceMotion
-                        ))
+                        .transition(PrivraMotion.emptyState(reduceMotion: reduceMotion))
                     Spacer()
                 } else {
                     List(filteredApps, selection: $selectedApp) { app in
@@ -71,13 +65,7 @@ struct AppsView: View {
                     }
                     .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: filter)
                     .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: searchText)
-                    .transition(PrivraMotion.transition(
-                        .asymmetric(
-                            insertion: .opacity.combined(with: .offset(y: 8)),
-                            removal: .opacity
-                        ),
-                        reduceMotion: reduceMotion
-                    ))
+                    .transition(PrivraMotion.emptyState(reduceMotion: reduceMotion))
                 }
             }
             .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: filteredApps.isEmpty)
@@ -106,7 +94,7 @@ struct AppsView: View {
             // RIGHT PANE — detail, inline as second child of HSplitView
             if let selectedApp = selectedApp {
                 AppDetailView(app: selectedApp)
-                    .transition(PrivraMotion.transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity), reduceMotion: reduceMotion))
+                    .transition(PrivraMotion.inspector(reduceMotion: reduceMotion))
             } else {
                 EmptyStateView(title: "Select an App", subtitle: "Choose an application from the list to view privacy details.", systemImage: "sidebar.left")
                     .transition(PrivraMotion.transition(.opacity, reduceMotion: reduceMotion))
@@ -143,7 +131,7 @@ struct AppsView: View {
             .monospacedDigit()
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
-            .background(score > 70 ? Color.privraHighRisk : (score > 30 ? Color.privraMediumRisk : Color.privraLowRisk))
+            .background(Color.privraScore(score))
             .foregroundStyle(score > 70 ? Color.white : Color.black)
             .clipShape(Capsule())
     }

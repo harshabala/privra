@@ -80,13 +80,7 @@ struct PermissionsView: View {
                     actionTitle: "Scan Permissions",
                     action: { scanPermissions() }
                 )
-                .transition(PrivraMotion.transition(
-                    .asymmetric(
-                        insertion: .opacity.combined(with: .offset(y: 8)),
-                        removal: .opacity
-                    ),
-                    reduceMotion: reduceMotion
-                ))
+                .transition(PrivraMotion.emptyState(reduceMotion: reduceMotion))
             } else {
                 ScrollView {
                     LazyVStack(spacing: PrivraSpacing.md) {
@@ -96,13 +90,7 @@ struct PermissionsView: View {
                     }
                     .padding()
                 }
-                .transition(PrivraMotion.transition(
-                    .asymmetric(
-                        insertion: .opacity.combined(with: .offset(y: 8)),
-                        removal: .opacity
-                    ),
-                    reduceMotion: reduceMotion
-                ))
+                .transition(PrivraMotion.emptyState(reduceMotion: reduceMotion))
             }
         }
         .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: filteredPermissions.isEmpty)
@@ -114,7 +102,7 @@ struct PermissionsView: View {
         VStack(alignment: .leading, spacing: PrivraSpacing.sm) {
             HStack {
                 Image(systemName: perm.risk.systemSymbol)
-                    .foregroundStyle(perm.risk == .high ? Color.privraHighRisk : (perm.risk == .medium ? Color.privraMediumRisk : Color.privraLowRisk))
+                    .foregroundStyle(perm.risk.color)
                 VStack(alignment: .leading) {
                     Text(perm.friendlyName)
                         .font(.privraTitle)

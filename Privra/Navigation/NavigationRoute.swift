@@ -37,13 +37,13 @@ enum NavigationRoute: String, CaseIterable, Hashable, Identifiable, Sendable {
 
     var color: Color {
         switch self {
-        case .dashboard:   return .privraAccent
-        case .apps:        return Color(red: 0.20, green: 0.60, blue: 1.00)
+        case .dashboard:   return .privraDashboardTint
+        case .apps:        return .privraAppsTint
         case .permissions: return .privraHighRisk
-        case .timeline:    return Color(red: 0.68, green: 0.32, blue: 1.00)
-        case .network:     return Color(red: 0.20, green: 0.85, blue: 1.00)
-        case .files:       return .privraMediumRisk
-        case .settings:    return Color(white: 0.55)
+        case .timeline:    return .privraTimelineTint
+        case .network:     return .privraNetworkTint
+        case .files:       return .privraFilesTint
+        case .settings:    return .privraSettingsTint
         }
     }
 

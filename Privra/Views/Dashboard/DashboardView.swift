@@ -257,26 +257,14 @@ struct DashboardView: View {
                 )
                 .frame(maxWidth: .infinity)
                 .privraCard()
-                .transition(PrivraMotion.transition(
-                    .asymmetric(
-                        insertion: .opacity.combined(with: .offset(y: 8)),
-                        removal: .opacity
-                    ),
-                    reduceMotion: reduceMotion
-                ))
+                .transition(PrivraMotion.emptyState(reduceMotion: reduceMotion))
             } else {
                 VStack(spacing: PrivraSpacing.sm) {
                     ForEach(recentEvents, id: \.id) { event in
                         RecentEventRow(event: event)
                     }
                 }
-                .transition(PrivraMotion.transition(
-                    .asymmetric(
-                        insertion: .opacity.combined(with: .offset(y: 8)),
-                        removal: .opacity
-                    ),
-                    reduceMotion: reduceMotion
-                ))
+                .transition(PrivraMotion.emptyState(reduceMotion: reduceMotion))
             }
         }
         .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: recentEvents.isEmpty)
@@ -346,9 +334,9 @@ private struct RecentEventRow: View {
         HStack(spacing: PrivraSpacing.md) {
             Image(systemName: event.type.systemSymbol)
                 .font(.system(size: 18))
-                .foregroundStyle(riskColor(for: event.risk))
+                .foregroundStyle(event.risk.color)
                 .frame(width: 36, height: 36)
-                .background(riskColor(for: event.risk).opacity(0.15))
+                .background(event.risk.color.opacity(0.15))
                 .clipShape(Circle())
 
             VStack(alignment: .leading, spacing: 2) {
@@ -370,10 +358,10 @@ private struct RecentEventRow: View {
                 Text(event.risk.label)
                     .font(.privraFootnote)
                     .tracking(0.5)
-                    .foregroundStyle(riskColor(for: event.risk))
+                    .foregroundStyle(event.risk.color)
                     .padding(.horizontal, PrivraSpacing.sm)
                     .padding(.vertical, 2)
-                    .background(riskColor(for: event.risk).opacity(0.15))
+                    .background(event.risk.color.opacity(0.15))
                     .clipShape(Capsule())
 
                 Text(event.timestamp.formatted(date: .omitted, time: .shortened))
@@ -385,13 +373,5 @@ private struct RecentEventRow: View {
         .padding(PrivraSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .privraCard()
-    }
-
-    private func riskColor(for risk: PrivacyRisk) -> Color {
-        switch risk {
-        case .low: return .privraLowRisk
-        case .medium: return .privraMediumRisk
-        case .high: return .privraHighRisk
-        }
     }
 }

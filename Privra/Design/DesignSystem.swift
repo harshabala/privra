@@ -35,6 +35,21 @@ extension Color {
     static let privraNetworkTint   = Color(red: 0.20, green: 0.85, blue: 1.00)
     static let privraFilesTint     = Color("PrivraMediumRisk")
     static let privraSettingsTint  = Color(white: 0.55)
+    static let privraTimelineTint  = Color(red: 0.68, green: 0.32, blue: 1.00)
+
+    static func privraScore(_ score: Int) -> Color {
+        score > 70 ? .privraHighRisk : (score > 30 ? .privraMediumRisk : .privraLowRisk)
+    }
+}
+
+extension PrivacyRisk {
+    var color: Color {
+        switch self {
+        case .low: return .privraLowRisk
+        case .medium: return .privraMediumRisk
+        case .high: return .privraHighRisk
+        }
+    }
 }
 
 // MARK: - Typography Tokens
@@ -111,12 +126,30 @@ struct PrivraAnimation {
 // MARK: - Motion Helpers
 
 struct PrivraMotion {
+    static let emptyStateTransition = AnyTransition.asymmetric(
+        insertion: .opacity.combined(with: .offset(y: 8)),
+        removal: .opacity
+    )
+
+    static let inspectorTransition = AnyTransition.asymmetric(
+        insertion: .move(edge: .trailing).combined(with: .opacity),
+        removal: .opacity
+    )
+
     static func animation(_ base: Animation, reduceMotion: Bool) -> Animation? {
         reduceMotion ? nil : base
     }
 
     static func transition(_ base: AnyTransition, reduceMotion: Bool) -> AnyTransition {
         reduceMotion ? .identity : base
+    }
+
+    static func emptyState(reduceMotion: Bool) -> AnyTransition {
+        transition(emptyStateTransition, reduceMotion: reduceMotion)
+    }
+
+    static func inspector(reduceMotion: Bool) -> AnyTransition {
+        transition(inspectorTransition, reduceMotion: reduceMotion)
     }
 }
 

@@ -16,6 +16,11 @@ struct FilesView: View {
     @State private var searchText: String = ""
     
     let categories = ["All", "Documents", "Desktop", "Downloads", "System/Library"]
+    private static let timeFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.timeStyle = .short
+        return formatter
+    }()
     
     var topAccessingApp: (name: String, count: Int) {
         let counts = Dictionary(grouping: monitor.fileAccessEvents, by: { $0.appName })
@@ -158,13 +163,7 @@ struct FilesView: View {
                     actionTitle: "Scan Now",
                     action: { monitor.runMonitor() }
                 )
-                .transition(PrivraMotion.transition(
-                    .asymmetric(
-                        insertion: .opacity.combined(with: .offset(y: 8)),
-                        removal: .opacity
-                    ),
-                    reduceMotion: reduceMotion
-                ))
+                .transition(PrivraMotion.emptyState(reduceMotion: reduceMotion))
             } else {
                 ScrollView {
                     LazyVStack(spacing: PrivraSpacing.md) {
@@ -174,13 +173,7 @@ struct FilesView: View {
                     }
                     .padding()
                 }
-                .transition(PrivraMotion.transition(
-                    .asymmetric(
-                        insertion: .opacity.combined(with: .offset(y: 8)),
-                        removal: .opacity
-                    ),
-                    reduceMotion: reduceMotion
-                ))
+                .transition(PrivraMotion.emptyState(reduceMotion: reduceMotion))
             }
         }
         .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: filteredEvents.isEmpty)
@@ -222,10 +215,10 @@ struct FilesView: View {
         HStack(spacing: PrivraSpacing.md) {
             ZStack {
                 Circle()
-                    .fill(riskColor(for: event.risk).opacity(0.15))
+                    .fill(event.risk.color.opacity(0.15))
                     .frame(width: 40, height: 40)
                 Image(systemName: event.risk == .high ? "exclamationmark.lock.fill" : (event.risk == .medium ? "folder.fill" : "doc.fill"))
-                    .foregroundStyle(riskColor(for: event.risk))
+                    .foregroundStyle(event.risk.color)
             }
             
             VStack(alignment: .leading, spacing: 4) {
@@ -269,8 +262,8 @@ struct FilesView: View {
                     .font(.privraCaption)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
-                    .background(riskColor(for: event.risk).opacity(0.15))
-                    .foregroundStyle(riskColor(for: event.risk))
+                    .background(event.risk.color.opacity(0.15))
+                    .foregroundStyle(event.risk.color)
                     .clipShape(Capsule())
                 
                 Text(formattedDate(event.timestamp))
@@ -292,24 +285,10 @@ struct FilesView: View {
     }
     
     private func formattedDate(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.timeStyle = .short
-        return formatter.string(from: date)
+        Self.timeFormatter.string(from: date)
     }
-    
-    private func riskColor(for risk: PrivacyRisk) -> Color {
-        switch risk {
-        case .high: return Color.privraHighRisk
-        case .medium: return Color.privraMediumRisk
-        case .low: return Color.privraLowRisk
-        }
-    }
-    
+
     private func riskTitle(for risk: PrivacyRisk) -> String {
-        switch risk {
-        case .high: return "High Risk"
-        case .medium: return "Medium Risk"
-        case .low: return "Low Risk"
-        }
+        "\(risk.label) Risk"
     }
 }
