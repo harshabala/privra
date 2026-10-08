@@ -45,6 +45,7 @@ private let trackerSignatures: [(needle: String, category: String)] = [
     ("appdynamics.com", "Telemetry"),
     ("datadoghq.com", "Telemetry"),
     ("datadog.com", "Telemetry"),
+    ("newrelic.com", "Telemetry"),
     ("doubleclick.net", "Advertising"),
     ("googleadservices.com", "Advertising"),
     ("appsflyer.com", "Advertising"),
