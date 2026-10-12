@@ -53,13 +53,33 @@ struct NetworkMonitorAgentTests {
     @Test("Test tracker domain identification")
     func testTrackerIdentification() {
         let monitor = NetworkMonitorAgent.shared
-        
-        #expect(monitor.identifyTracker(domain: "analytics.google-analytics.com") == "Analytics")
-        #expect(monitor.identifyTracker(domain: "api.mixpanel.com") == "Analytics")
-        #expect(monitor.identifyTracker(domain: "cdn.segment.io") == "Analytics")
-        #expect(monitor.identifyTracker(domain: "reports.crashlytics.com") == "Crash Reporting")
-        #expect(monitor.identifyTracker(domain: "telemetry.apptigent.com") == "Telemetry")
-        #expect(monitor.identifyTracker(domain: "secure.doubleclick.net") == "Advertising")
+        let needles: [(domain: String, category: String)] = [
+            ("analytics.google-analytics.com", "Analytics"),
+            ("www.googletagmanager.com", "Analytics"),
+            ("api.mixpanel.com", "Analytics"),
+            ("cdn.segment.io", "Analytics"),
+            ("api.segment.com", "Analytics"),
+            ("api.amplitude.com", "Analytics"),
+            ("data.flurry.com", "Analytics"),
+            ("reports.crashlytics.com", "Crash Reporting"),
+            ("o0.ingest.sentry.io", "Crash Reporting"),
+            ("notify.bugsnag.com", "Crash Reporting"),
+            ("telemetry.apptigent.com", "Telemetry"),
+            ("api.appdynamics.com", "Telemetry"),
+            ("browser-intake-datadoghq.com", "Telemetry"),
+            ("http-intake.logs.datadog.com", "Telemetry"),
+            ("ingest.newrelic.com", "Telemetry"),
+            ("secure.doubleclick.net", "Advertising"),
+            ("www.googleadservices.com", "Advertising"),
+            ("clicks.appsflyer.com", "Advertising"),
+            ("app.adjust.com", "Advertising"),
+            ("api2.branch.io", "Advertising"),
+            ("graph.facebook.com", "Social Tracker"),
+            ("www.facebook.com", "Social Tracker"),
+        ]
+        for row in needles {
+            #expect(monitor.identifyTracker(domain: row.domain) == row.category, "\(row.domain)")
+        }
         #expect(monitor.identifyTracker(domain: "apple.com") == nil)
         #expect(monitor.identifyTracker(domain: "github.com") == nil)
     }

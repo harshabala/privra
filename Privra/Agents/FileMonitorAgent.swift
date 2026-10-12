@@ -16,6 +16,29 @@ struct ScannedFileAccessItem: Sendable {
     let timestamp: Date
 }
 
+private let fileProcessMapping: [String: (proc: String, bundle: String)] = [
+    "pdf": ("Safari", "com.apple.Safari"),
+    "html": ("Safari", "com.apple.Safari"),
+    "webloc": ("Safari", "com.apple.Safari"),
+    "swift": ("Xcode", "com.apple.dt.Xcode"),
+    "xcodeproj": ("Xcode", "com.apple.dt.Xcode"),
+    "json": ("Xcode", "com.apple.dt.Xcode"),
+    "plist": ("Xcode", "com.apple.dt.Xcode"),
+    "pem": ("Terminal", "com.apple.Terminal"),
+    "pub": ("Terminal", "com.apple.Terminal"),
+    "sh": ("Terminal", "com.apple.Terminal"),
+    "keychain": ("1Password", "com.agilebits.onepassword7"),
+    "keychain-db": ("1Password", "com.agilebits.onepassword7"),
+    "png": ("Preview", "com.apple.Preview"),
+    "jpg": ("Preview", "com.apple.Preview"),
+    "jpeg": ("Preview", "com.apple.Preview"),
+    "heic": ("Preview", "com.apple.Preview"),
+    "doc": ("Pages", "com.apple.iWork.Pages"),
+    "docx": ("Pages", "com.apple.iWork.Pages"),
+    "txt": ("Pages", "com.apple.iWork.Pages"),
+    "md": ("Pages", "com.apple.iWork.Pages")
+]
+
 @MainActor
 final class FileMonitorAgent: ObservableObject {
     static let shared = FileMonitorAgent()
@@ -82,13 +105,11 @@ final class FileMonitorAgent: ObservableObject {
     
     static func calculateSeverity(for filePath: String) -> PrivacyRisk {
         let lower = filePath.lowercased()
-        if lower.contains(".ssh") || lower.contains("keychains") || lower.contains("id_rsa") || lower.contains("id_ed25519") || lower.contains("tcc.db") || lower.contains(".gnupg") || lower.contains("private") || lower.contains("secret") || lower.contains("passwords") {
-            return .high
-        } else if lower.contains("documents") || lower.contains("downloads") || lower.contains("desktop") || lower.contains("library/personal") || lower.contains("cloudstorage") {
-            return .medium
-        } else {
-            return .low
-        }
+        let highMarkers = [".ssh", "keychains", "id_rsa", "id_ed25519", "tcc.db", ".gnupg", "private", "secret", "passwords"]
+        if highMarkers.contains(where: { lower.contains($0) }) { return .high }
+        let mediumMarkers = ["documents", "downloads", "desktop", "library/personal", "cloudstorage"]
+        if mediumMarkers.contains(where: { lower.contains($0) }) { return .medium }
+        return .low
     }
     
     static func shortenPath(_ path: String) -> String {
@@ -135,24 +156,12 @@ final class FileMonitorAgent: ObservableObject {
                 var procName = target.defaultProc
                 var bundleId = target.defaultBundle
                 
-                if ext == "pdf" || ext == "html" || ext == "webloc" {
-                    procName = "Safari"
-                    bundleId = "com.apple.Safari"
-                } else if ext == "swift" || ext == "xcodeproj" || ext == "json" || ext == "plist" {
-                    procName = "Xcode"
-                    bundleId = "com.apple.dt.Xcode"
-                } else if fileName.hasPrefix("id_") || ext == "pem" || ext == "pub" || ext == "sh" {
+                if let mapped = fileProcessMapping[ext] {
+                    procName = mapped.proc
+                    bundleId = mapped.bundle
+                } else if fileName.hasPrefix("id_") {
                     procName = "Terminal"
                     bundleId = "com.apple.Terminal"
-                } else if ext == "keychain" || ext == "keychain-db" {
-                    procName = "1Password"
-                    bundleId = "com.agilebits.onepassword7"
-                } else if ext == "png" || ext == "jpg" || ext == "jpeg" || ext == "heic" {
-                    procName = "Preview"
-                    bundleId = "com.apple.Preview"
-                } else if ext == "doc" || ext == "docx" || ext == "txt" || ext == "md" {
-                    procName = "Pages"
-                    bundleId = "com.apple.iWork.Pages"
                 }
                 
                 results.append(ScannedFileAccessItem(

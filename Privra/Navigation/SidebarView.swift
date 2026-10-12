@@ -19,10 +19,7 @@ struct SidebarView: View {
                         .tag(route)
                 }
             } header: {
-                Text("PRIVRA")
-                    .font(.privraCaption)
-                    .foregroundStyle(Color.privraSecondaryText)
-                    .tracking(1.0)
+                sidebarHeader("PRIVRA")
                     .padding(.top, PrivraSpacing.sm)
             }
 
@@ -33,10 +30,7 @@ struct SidebarView: View {
                         .tag(route)
                 }
             } header: {
-                Text("SYSTEM")
-                    .font(.privraCaption)
-                    .foregroundStyle(Color.privraSecondaryText)
-                    .tracking(1.0)
+                sidebarHeader("SYSTEM")
             }
         }
         .listStyle(.sidebar)
@@ -45,6 +39,13 @@ struct SidebarView: View {
         .safeAreaInset(edge: .top) {
             SidebarHeaderView()
         }
+    }
+
+    private func sidebarHeader(_ title: String) -> some View {
+        Text(title)
+            .font(.privraCaption)
+            .foregroundStyle(Color.privraSecondaryText)
+            .tracking(1.0)
     }
 }
 

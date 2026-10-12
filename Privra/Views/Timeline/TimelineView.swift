@@ -57,13 +57,7 @@ struct TimelineView: View {
             // Events List
             if events.isEmpty {
                 EmptyStateView(title: "No Events Found", subtitle: "Start monitoring or adjust filters to view activity.", systemImage: "clock.arrow.circlepath")
-                    .transition(PrivraMotion.transition(
-                        .asymmetric(
-                            insertion: .opacity.combined(with: .offset(y: 8)),
-                            removal: .opacity
-                        ),
-                        reduceMotion: reduceMotion
-                    ))
+                    .transition(PrivraMotion.emptyState(reduceMotion: reduceMotion))
             } else {
                 ScrollView {
                     LazyVStack(spacing: PrivraSpacing.sm) {
@@ -75,13 +69,7 @@ struct TimelineView: View {
                     .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: searchText)
                     .padding()
                 }
-                .transition(PrivraMotion.transition(
-                    .asymmetric(
-                        insertion: .opacity.combined(with: .offset(y: 8)),
-                        removal: .opacity
-                    ),
-                    reduceMotion: reduceMotion
-                ))
+                .transition(PrivraMotion.emptyState(reduceMotion: reduceMotion))
             }
         }
         .animation(PrivraMotion.animation(PrivraAnimation.stateChange, reduceMotion: reduceMotion), value: events.isEmpty)

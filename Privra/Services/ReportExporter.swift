@@ -51,13 +51,7 @@ final class ReportExporter {
             md += "| :--- | :--- | :--- | :--- |\n"
             for event in events {
                 let eventTime = formatter.string(from: event.timestamp)
-                let riskStr: String
-                switch event.risk {
-                case .high: riskStr = "High"
-                case .medium: riskStr = "Medium"
-                case .low: riskStr = "Low"
-                }
-                md += "| \(eventTime) | \(event.appName) | \(event.eventType) | \(riskStr) |\n"
+                md += "| \(eventTime) | \(event.appName) | \(event.eventType) | \(event.risk.label) |\n"
             }
             md += "\n"
         }

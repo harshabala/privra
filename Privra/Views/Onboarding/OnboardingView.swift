@@ -14,7 +14,7 @@ struct OnboardingView: View {
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding: Bool = false
     @Environment(\.dismiss) private var dismiss
     @State private var currentStep: Int = 0
-    @State private var hasFullDiskAccess: Bool = FileManager.default.isReadableFile(atPath: "/Library/Application Support/com.apple.TCC/TCC.db")
+    @State private var hasFullDiskAccess: Bool = PermissionsAgent.shared.checkFullDiskAccess()
 
     var body: some View {
         ZStack {
@@ -118,21 +118,21 @@ struct OnboardingView: View {
             VStack(spacing: PrivraSpacing.md) {
                 FeatureRow(
                     icon: "app.badge.fill",
-                    color: Color(red: 0.20, green: 0.60, blue: 1.00),
+                    color: .privraAppsTint,
                     title: "App Permission Auditing",
                     description: "Continuously monitors camera, microphone, location, and file access across all installed applications."
                 )
 
                 FeatureRow(
                     icon: "clock.fill",
-                    color: Color(red: 0.68, green: 0.32, blue: 1.00),
+                    color: .privraTimelineTint,
                     title: "Timeline Event Tracking",
                     description: "Logs every privacy activity in an immutable chronological timeline for instant auditing and forensics."
                 )
 
                 FeatureRow(
                     icon: "network",
-                    color: Color(red: 0.20, green: 0.85, blue: 1.00),
+                    color: .privraNetworkTint,
                     title: "Network Risk Analysis",
                     description: "Detects unauthorized background data transfers and evaluates destination servers for potential privacy leaks."
                 )
@@ -289,11 +289,11 @@ struct OnboardingView: View {
     }
 
     private func checkFullDiskAccess() {
-        hasFullDiskAccess = FileManager.default.isReadableFile(atPath: "/Library/Application Support/com.apple.TCC/TCC.db")
+        hasFullDiskAccess = PermissionsAgent.shared.checkFullDiskAccess()
     }
 
     private func openSystemSettings() {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
+        if let url = PermissionsAgent.fullDiskAccessSettingsURL {
             NSWorkspace.shared.open(url)
         }
     }

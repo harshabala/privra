@@ -5,14 +5,15 @@ import SwiftData
 @MainActor
 final class PermissionsAgent: ObservableObject {
     static let shared = PermissionsAgent()
+    nonisolated static let tccDatabasePath = "/Library/Application Support/com.apple.TCC/TCC.db"
+    nonisolated static let fullDiskAccessSettingsURL = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")
     @Published var hasFullDiskAccess = false
     private var isScanning = false
 
     private init() {}
     
     func checkFullDiskAccess() -> Bool {
-        let path = "/Library/Application Support/com.apple.TCC/TCC.db"
-        return FileManager.default.isReadableFile(atPath: path)
+        FileManager.default.isReadableFile(atPath: Self.tccDatabasePath)
     }
     
     func scanPermissions() async -> [PermissionRecord] {
@@ -31,7 +32,7 @@ final class PermissionsAgent: ObservableObject {
     
     private func scanRealTCCDatabase() -> [PermissionRecord] {
         var results: [PermissionRecord] = []
-        let path = "/Library/Application Support/com.apple.TCC/TCC.db"
+        let path = Self.tccDatabasePath
         var db: OpaquePointer?
         
         guard sqlite3_open_v2(path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK else {

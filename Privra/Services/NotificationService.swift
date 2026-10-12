@@ -8,7 +8,6 @@
 import Foundation
 import UserNotifications
 import SwiftUI
-import Combine
 
 @MainActor
 final class NotificationService: ObservableObject {

@@ -35,13 +35,11 @@ final class PrivacyKnowledgeGraph: ObservableObject {
     }
     
     func queryApps() -> [AppRecord] {
-        let descriptor = FetchDescriptor<AppRecord>(sortBy: [SortDescriptor(\.riskScore, order: .reverse)])
-        return (try? context.fetch(descriptor)) ?? []
+        fetch(FetchDescriptor<AppRecord>(sortBy: [SortDescriptor(\.riskScore, order: .reverse)]))
     }
     
     func app(for bundleId: String) -> AppRecord? {
-        let descriptor = FetchDescriptor<AppRecord>(predicate: #Predicate { $0.bundleId == bundleId })
-        return (try? context.fetch(descriptor))?.first
+        fetch(FetchDescriptor<AppRecord>(predicate: #Predicate { $0.bundleId == bundleId })).first
     }
     
     // MARK: - Permission Operations
@@ -56,8 +54,7 @@ final class PrivacyKnowledgeGraph: ObservableObject {
     }
     
     func allPermissions() -> [PermissionRecord] {
-        let descriptor = FetchDescriptor<PermissionRecord>(sortBy: [SortDescriptor(\.riskLevel, order: .reverse)])
-        return (try? context.fetch(descriptor)) ?? []
+        fetch(FetchDescriptor<PermissionRecord>(sortBy: [SortDescriptor(\.riskLevel, order: .reverse)]))
     }
     
     // MARK: - Event Operations
@@ -70,7 +67,7 @@ final class PrivacyKnowledgeGraph: ObservableObject {
     func recentEvents(limit: Int = 500) -> [PrivacyEvent] {
         var descriptor = FetchDescriptor<PrivacyEvent>(sortBy: [SortDescriptor(\.timestamp, order: .reverse)])
         descriptor.fetchLimit = limit
-        return (try? context.fetch(descriptor)) ?? []
+        return fetch(descriptor)
     }
     
     func events(for bundleId: String, limit: Int = 100) -> [PrivacyEvent] {
@@ -79,7 +76,7 @@ final class PrivacyKnowledgeGraph: ObservableObject {
             sortBy: [SortDescriptor(\.timestamp, order: .reverse)]
         )
         descriptor.fetchLimit = limit
-        return (try? context.fetch(descriptor)) ?? []
+        return fetch(descriptor)
     }
     
     // MARK: - Network Operations
@@ -92,7 +89,7 @@ final class PrivacyKnowledgeGraph: ObservableObject {
     func recentNetworkEvents(limit: Int = 100) -> [NetworkEvent] {
         var descriptor = FetchDescriptor<NetworkEvent>(sortBy: [SortDescriptor(\.timestamp, order: .reverse)])
         descriptor.fetchLimit = limit
-        return (try? context.fetch(descriptor)) ?? []
+        return fetch(descriptor)
     }
     
     // MARK: - Score & Stats
@@ -126,6 +123,10 @@ final class PrivacyKnowledgeGraph: ObservableObject {
     }
 
     // MARK: - Private
+
+    private func fetch<T: PersistentModel>(_ descriptor: FetchDescriptor<T>) -> [T] {
+        (try? context.fetch(descriptor)) ?? []
+    }
 
     private func save() {
         do {

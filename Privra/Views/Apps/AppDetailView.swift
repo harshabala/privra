@@ -280,15 +280,6 @@ struct AppDetailView: View {
     
     // MARK: - Helpers
     
-    private func riskColor(_ score: Int) -> Color {
-        score > 70 ? Color.privraHighRisk : (score > 30 ? Color.privraMediumRisk : Color.privraLowRisk)
-    }
-    
-    private func permissionColor(_ risk: PrivacyRisk) -> Color {
-        switch risk {
-        case .high: return Color.privraHighRisk
-        case .medium: return Color.privraMediumRisk
-        case .low: return Color.privraLowRisk
-        }
-    }
+    private func riskColor(_ score: Int) -> Color { Color.privraScore(score) }
+    private func permissionColor(_ risk: PrivacyRisk) -> Color { risk.color }
 }
