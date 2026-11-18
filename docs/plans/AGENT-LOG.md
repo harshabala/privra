@@ -17,5 +17,7 @@ Score stays 3.
 Checks: `swift test` in `Matching/` — 2 passed, 0 failed. The app target
 was not built.
 
+Commit: `a8af1f0029c592c002edaed1079c39185012acfd`.
+
 Needs the owner: an Xcode build, the ten most-used apps checked by hand,
 and a published bulk list before any real finding is shown.
