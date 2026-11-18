@@ -56,6 +56,11 @@ Missing:
   make `swift build` and `swift test` pass on Command Line Tools and say exactly what that does
   not cover.
 - **Done when:** the app launches, onboarding completes, and the inventory lists real apps.
+- 2026-11-18: not done. Command Line Tools cannot compile the app. `swift test`
+  without `SDKROOT` fails because MacOSX27.2 has no SwiftUI macros. With
+  `SDKROOT` set to MacOSX26.sdk it fails because `SwiftDataMacros` is not in
+  the Command Line Tools plugin path (`@Model` on `AppRecord`). The app was
+  not launched. This is not a scoring point.
 
 ### 1. Version truth
 - For each installed app: installed version, latest available version, and where that came from.
@@ -73,6 +78,10 @@ Missing:
   "routine") and say what the rating is based on.
 - **Done when:** a test fixture of old app versions yields the expected findings, with zero
   findings on current versions.
+- 2026-11-18: the matcher in `Matching/` does that for a local fixture only.
+  `fixture-old-build` is not a published advisory. No public source was chosen
+  (see `docs/adr/0001-local-vulnerability-matcher.md`). The app does not call
+  the matcher yet. Not a scoring point.
 
 ### 3. The guardian
 - A background helper that checks daily and sends the morning brief (scenario 1). Quiet by
