@@ -83,11 +83,11 @@ struct OnboardingView: View {
                     .font(.privraLargeTitle)
                     .foregroundStyle(Color.privraText)
 
-                Text("AI Privacy Operating System for macOS")
+                Text("Local privacy notes for this Mac")
                     .font(.privraTitle)
                     .foregroundStyle(Color.privraAccent)
 
-                Text("Take absolute control over your digital footprint with real-time local privacy intelligence, continuous monitoring, and instant alerts.")
+                Text("Privra lists installed apps and, if Full Disk Access is readable, reads the system permission database. It does not control other apps, and it does not watch them continuously.")
                     .font(.privraBody)
                     .foregroundStyle(Color.privraSecondaryText)
                     .multilineTextAlignment(.center)
@@ -106,11 +106,11 @@ struct OnboardingView: View {
             Spacer()
 
             VStack(spacing: PrivraSpacing.xs) {
-                Text("Comprehensive Monitoring")
+                Text("What this build does")
                     .font(.privraLargeTitle)
                     .foregroundStyle(Color.privraText)
 
-                Text("Locally computed intelligence on your Apple Silicon device.")
+                Text("A scan you start. Not continuous monitoring.")
                     .font(.privraBody)
                     .foregroundStyle(Color.privraSecondaryText)
             }
@@ -118,23 +118,23 @@ struct OnboardingView: View {
             VStack(spacing: PrivraSpacing.md) {
                 FeatureRow(
                     icon: "app.badge.fill",
-                    color: Color(red: 0.20, green: 0.60, blue: 1.00),
-                    title: "App Permission Auditing",
-                    description: "Continuously monitors camera, microphone, location, and file access across all installed applications."
+                    color: Color.privraAppsTint,
+                    title: "Permission scan",
+                    description: "Reads the TCC database when Full Disk Access is available. Without it, Privra does not invent grants."
                 )
 
                 FeatureRow(
                     icon: "clock.fill",
-                    color: Color(red: 0.68, green: 0.32, blue: 1.00),
-                    title: "Timeline Event Tracking",
-                    description: "Logs every privacy activity in an immutable chronological timeline for instant auditing and forensics."
+                    color: Color.privraAccent,
+                    title: "Timeline",
+                    description: "Shows events this app records. Seeded rows are labeled Sample. The log can be cleared. It is not a complete record."
                 )
 
                 FeatureRow(
                     icon: "network",
-                    color: Color(red: 0.20, green: 0.85, blue: 1.00),
-                    title: "Network Risk Analysis",
-                    description: "Detects unauthorized background data transfers and evaluates destination servers for potential privacy leaks."
+                    color: Color.privraNetworkTint,
+                    title: "Network and files",
+                    description: "Network lists connections from an lsof scan. Files lists recent modification times. Neither detects leaks."
                 )
             }
             .padding(PrivraSpacing.lg)
@@ -165,7 +165,7 @@ struct OnboardingView: View {
                     .font(.privraLargeTitle)
                     .foregroundStyle(Color.privraText)
 
-                Text("Full Disk Access is required to read system TCC databases.")
+                Text("Full Disk Access is required to read system TCC databases. Opening Settings does not grant it, and continuing does not either.")
                     .font(.privraBody)
                     .foregroundStyle(Color.privraSecondaryText)
                     .multilineTextAlignment(.center)
@@ -267,7 +267,7 @@ struct OnboardingView: View {
                     Button {
                         completeOnboarding()
                     } label: {
-                        Text("Get Started")
+                        Text(hasFullDiskAccess ? "Get Started" : "Continue without Full Disk Access")
                             .font(.privraHeadline)
                             .padding(.horizontal, PrivraSpacing.lg)
                             .padding(.vertical, PrivraSpacing.sm)
@@ -276,6 +276,7 @@ struct OnboardingView: View {
                             .clipShape(RoundedRectangle(cornerRadius: PrivraRadius.sm, style: .continuous))
                     }
                     .buttonStyle(PrivraButtonStyle())
+                    .help(hasFullDiskAccess ? "Full Disk Access is readable" : "This does not grant Full Disk Access")
                 }
             }
         }

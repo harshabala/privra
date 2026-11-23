@@ -58,6 +58,19 @@ extension Font {
 
 // MARK: - Spacing Tokens
 
+struct SampleBadge: View {
+    var body: some View {
+        Text("Sample")
+            .font(.privraFootnote)
+            .foregroundStyle(Color.privraText)
+            .padding(.horizontal, PrivraSpacing.sm)
+            .padding(.vertical, 2)
+            .background(Color.privraBackground)
+            .clipShape(Capsule())
+            .accessibilityLabel("Sample data, not from this Mac")
+    }
+}
+
 struct PrivraSpacing {
     static let xs:  CGFloat = 4
     static let sm:  CGFloat = 8

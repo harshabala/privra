@@ -202,6 +202,7 @@ struct AppDetailView: View {
                                 .font(.system(size: 20))
                                 .foregroundStyle(permissionColor(permission.risk))
                                 .frame(width: 28, height: 28)
+                                .accessibilityHidden(true)
                             
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(permission.friendlyName)
@@ -210,16 +211,19 @@ struct AppDetailView: View {
                                 Text(permission.tccService)
                                     .font(.privraFootnote)
                                     .foregroundStyle(Color.privraSecondaryText)
+                                Text(permission.risk.label + " risk")
+                                    .font(.privraCaption)
+                                    .foregroundStyle(permissionColor(permission.risk))
                             }
                             
                             Spacer()
                             
-                            Text(permission.isAllowed ? "Allowed" : "Denied")
+                            Text(permission.isAllowed ? "Allowed" : "Not allowed")
                                 .font(.privraCaption)
                                 .padding(.horizontal, PrivraSpacing.sm)
                                 .padding(.vertical, 4)
-                                .background(permission.isAllowed ? Color.privraHighRisk.opacity(0.15) : Color.privraLowRisk.opacity(0.15))
-                                .foregroundStyle(permission.isAllowed ? Color.privraHighRisk : Color.privraLowRisk)
+                                .background(Color.privraBackground)
+                                .foregroundStyle(Color.privraText)
                                 .clipShape(Capsule())
                         }
                         .padding(PrivraSpacing.md)

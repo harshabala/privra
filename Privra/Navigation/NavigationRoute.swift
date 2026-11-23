@@ -60,9 +60,9 @@ enum NavigationRoute: String, CaseIterable, Hashable, Identifiable, Sendable {
         case .timeline:
             return "Chronological log of all privacy events"
         case .network:
-            return "Inspect outbound connections and data transfers"
+            return "Connections from an lsof scan, not leak detection"
         case .files:
-            return "Track file and folder access across your system"
+            return "Recent file changes. Not a live access log"
         case .settings:
             return "Configure Privra preferences and notifications"
         }

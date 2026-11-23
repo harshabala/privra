@@ -82,6 +82,49 @@ private struct PrivraCommands: Commands {
 @MainActor
 private struct MenuBarContentView: View {
     @StateObject private var graph = PrivacyKnowledgeGraph.shared
+    @ObservedObject private var scanCoordinator = ScanCoordinator.shared
+
+    private var scoreState: PrivacyScoreState {
+        scanCoordinator.scoreState(permissions: graph.allPermissions())
+    }
+
+    private var statusColor: Color {
+        switch scoreState {
+        case .notScanned, .noGrantsRecorded:
+            return .privraSecondaryText
+        case .scanNotRead:
+            return .privraMediumRisk
+        case .scored(let score, _, _):
+            if score > 80 { return .privraLowRisk }
+            if score >= 50 { return .privraMediumRisk }
+            return .privraHighRisk
+        }
+    }
+
+    private var scoreValue: String {
+        if let score = scoreState.numericScore {
+            return "\(score) / 100"
+        }
+        return scoreState.statusLabel
+    }
+
+    private var scoreIcon: String {
+        switch scoreState {
+        case .notScanned, .scanNotRead, .noGrantsRecorded:
+            return "questionmark.circle"
+        case .scored(let score, _, _):
+            if score > 80 { return "checkmark.shield.fill" }
+            if score >= 50 { return "exclamationmark.shield.fill" }
+            return "xmark.shield.fill"
+        }
+    }
+
+    private var alertCount: Int {
+        let cutoff = Date().addingTimeInterval(-86400)
+        return graph.recentEvents(limit: 1000).filter {
+            $0.timestamp >= cutoff && $0.risk == .high && !RecordedSample.isSampleTitle($0.title)
+        }.count
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: PrivraSpacing.sm) {
@@ -94,35 +137,54 @@ private struct MenuBarContentView: View {
                     .font(.privraHeadline)
                     .foregroundStyle(Color.privraText)
                 Spacer()
-                Circle()
-                    .fill(Color.privraLowRisk)
-                    .frame(width: 8, height: 8)
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(statusColor)
+                        .frame(width: 8, height: 8)
+                    Text(scoreState.statusLabel)
+                        .font(.privraFootnote)
+                        .foregroundStyle(Color.privraText)
+                        .lineLimit(1)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel(scoreState.statusLabel)
             }
             .padding(.horizontal, PrivraSpacing.md)
             .padding(.top, PrivraSpacing.md)
 
             Divider()
 
-            // Status rows
-            let score = graph.privacyScore
-            let scoreColor: Color = score > 80 ? .privraLowRisk : (score >= 50 ? .privraMediumRisk : .privraHighRisk)
-            let scoreIcon: String = score > 80 ? "checkmark.shield.fill" : (score >= 50 ? "exclamationmark.shield.fill" : "xmark.shield.fill")
-
             MenuBarStatusRow(icon: scoreIcon,
                              label: "Privacy Score",
-                             value: "\(score) / 100",
-                             color: scoreColor)
+                             value: scoreValue,
+                             color: statusColor)
+
+            if case .scored(_, let citation, let scannedAt) = scoreState {
+                Text(citation)
+                    .font(.privraFootnote)
+                    .foregroundStyle(Color.privraSecondaryText)
+                    .padding(.horizontal, PrivraSpacing.md)
+                Text("Scanned \(scannedAt.formatted(date: .omitted, time: .shortened))")
+                    .font(.privraFootnote)
+                    .monospacedDigit()
+                    .foregroundStyle(Color.privraSecondaryText)
+                    .padding(.horizontal, PrivraSpacing.md)
+            } else if case .scanNotRead = scoreState {
+                Text("Permission database was not read.")
+                    .font(.privraFootnote)
+                    .foregroundStyle(Color.privraSecondaryText)
+                    .padding(.horizontal, PrivraSpacing.md)
+            }
 
             MenuBarStatusRow(icon: "app.badge",
-                             label: "Apps Monitored",
+                             label: "Apps Listed",
                              value: "\(graph.appCount)",
                              color: .privraAccent)
 
-            let alerts = graph.recentHighSeverityCount
             MenuBarStatusRow(icon: "bell.badge",
                              label: "Alerts",
-                             value: "\(alerts) active",
-                             color: alerts > 0 ? .privraHighRisk : .privraSecondaryText)
+                             value: alertCount > 0 ? "\(alertCount) active" : "None",
+                             color: alertCount > 0 ? .privraHighRisk : .privraSecondaryText)
 
             Divider()
 

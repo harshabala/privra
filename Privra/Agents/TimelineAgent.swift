@@ -22,7 +22,7 @@ final class TimelineAgent: ObservableObject {
         // 1. Load initial events from PrivacyKnowledgeGraph.shared.recentEvents(limit: 100)
         refreshEvents()
         
-        // If graph has fewer than 10 events, populate with 15 realistic mock events spanning the last 24 hours (app launches, network connections, permission checks, security scans) so UI looks lively.
+        // Fewer than 10 stored events: add labeled sample rows. They are not this Mac's activity.
         if recentEvents.count < 10 {
             seedInitialSampleEvents()
             refreshEvents()
@@ -93,8 +93,8 @@ final class TimelineAgent: ObservableObject {
         for (i, sample) in samples.enumerated() {
             let event = PrivacyEvent(
                 type: sample.2,
-                title: "\(sample.0): \(sample.2.rawValue)",
-                detail: sample.3,
+                title: RecordedSample.markedTitle("\(sample.0): \(sample.2.rawValue)"),
+                detail: RecordedSample.markedDetail(sample.3),
                 severity: sample.4,
                 appName: sample.0,
                 appBundleId: sample.1

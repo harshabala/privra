@@ -99,30 +99,19 @@ struct DashboardView: View {
 
     // MARK: - Computed Properties
 
-    private var computedScore: Int {
-        if permissions.isEmpty && apps.isEmpty {
-            return 100
-        }
-        var deduction = 0
-        for perm in permissions where perm.isAllowed {
-            if perm.riskLevel == PrivacyRisk.high.rawValue {
-                deduction += 15
-            } else if perm.riskLevel == PrivacyRisk.medium.rawValue {
-                deduction += 5
-            } else {
-                deduction += 2
-            }
-        }
-        return max(0, min(100, 100 - deduction))
+    private var scoreState: PrivacyScoreState {
+        scanCoordinator.scoreState(permissions: permissions)
     }
 
     private var scoreColor: Color {
-        let score = computedScore
-        if score > 80 {
-            return .privraAccent
-        } else if score >= 50 {
+        switch scoreState {
+        case .notScanned, .noGrantsRecorded:
+            return .privraSecondaryText
+        case .scanNotRead:
             return .privraMediumRisk
-        } else {
+        case .scored(let score, _, _):
+            if score > 80 { return .privraAccent }
+            if score >= 50 { return .privraMediumRisk }
             return .privraHighRisk
         }
     }
@@ -136,24 +125,33 @@ struct DashboardView: View {
                     .stroke(Color.privraBackground.opacity(0.6), lineWidth: 12)
                     .frame(width: 140, height: 140)
 
-                Circle()
-                    .trim(from: 0, to: CGFloat(computedScore) / 100.0)
-                    .stroke(
-                        scoreColor,
-                        style: StrokeStyle(lineWidth: 12, lineCap: .round)
-                    )
-                    .frame(width: 140, height: 140)
-                    .rotationEffect(.degrees(-90))
-                    .animation(PrivraMotion.animation(.spring(response: 0.55, dampingFraction: 0.85), reduceMotion: reduceMotion), value: computedScore)
+                if let score = scoreState.numericScore {
+                    Circle()
+                        .trim(from: 0, to: CGFloat(score) / 100.0)
+                        .stroke(
+                            scoreColor,
+                            style: StrokeStyle(lineWidth: 12, lineCap: .round)
+                        )
+                        .frame(width: 140, height: 140)
+                        .rotationEffect(.degrees(-90))
+                        .animation(PrivraMotion.animation(.spring(response: 0.55, dampingFraction: 0.85), reduceMotion: reduceMotion), value: score)
+                }
 
                 VStack(spacing: 2) {
-                    Text("\(computedScore)")
-                        .font(.system(size: 36, weight: .bold, design: .rounded))
-                        .monospacedDigit()
-                        .foregroundStyle(scoreColor)
-                    Text("/ 100")
-                        .font(.privraFootnote)
-                        .foregroundStyle(Color.privraSecondaryText)
+                    if let score = scoreState.numericScore {
+                        Text("\(score)")
+                            .font(.system(size: 36, weight: .bold, design: .rounded))
+                            .monospacedDigit()
+                            .foregroundStyle(scoreColor)
+                        Text("/ 100")
+                            .font(.privraFootnote)
+                            .foregroundStyle(Color.privraSecondaryText)
+                    } else {
+                        Text("—")
+                            .font(.system(size: 36, weight: .bold, design: .rounded))
+                            .foregroundStyle(Color.privraSecondaryText)
+                            .accessibilityLabel(scoreState.statusLabel)
+                    }
                 }
             }
 
@@ -162,24 +160,57 @@ struct DashboardView: View {
                     .font(.privraHeadline)
                     .foregroundStyle(Color.privraText)
 
-                Text(computedScore > 80 ? "Secure" : (computedScore >= 50 ? "Review Needed" : "Action Required"))
+                Text(scoreState.statusLabel)
                     .font(.privraCaption)
                     .foregroundStyle(scoreColor)
+                    .multilineTextAlignment(.center)
                     .padding(.horizontal, PrivraSpacing.sm)
                     .padding(.vertical, 2)
                     .background(scoreColor.opacity(0.15))
                     .clipShape(Capsule())
+
+                scoreCitation
             }
         }
         .padding(PrivraSpacing.lg)
-        .frame(width: 220)
+        .frame(width: 240)
         .privraCard()
+    }
+
+    @ViewBuilder
+    private var scoreCitation: some View {
+        switch scoreState {
+        case .notScanned:
+            Text("No permission scan has been read.")
+                .font(.privraFootnote)
+                .foregroundStyle(Color.privraSecondaryText)
+                .multilineTextAlignment(.center)
+        case .scanNotRead:
+            Text("Scan was not read. Full Disk Access is required.")
+                .font(.privraFootnote)
+                .foregroundStyle(Color.privraSecondaryText)
+                .multilineTextAlignment(.center)
+        case .noGrantsRecorded(let scannedAt):
+            Text("No grants recorded. Scanned \(scannedAt.formatted(date: .omitted, time: .shortened)).")
+                .font(.privraFootnote)
+                .foregroundStyle(Color.privraSecondaryText)
+                .multilineTextAlignment(.center)
+        case .scored(_, let citation, let scannedAt):
+            Text(citation)
+                .font(.privraFootnote)
+                .foregroundStyle(Color.privraSecondaryText)
+                .multilineTextAlignment(.center)
+            Text("Scanned \(scannedAt.formatted(date: .omitted, time: .shortened))")
+                .font(.privraFootnote)
+                .monospacedDigit()
+                .foregroundStyle(Color.privraSecondaryText)
+        }
     }
 
     private var quickStatsCards: some View {
         HStack(spacing: PrivraSpacing.md) {
             DashboardStatCard(
-                title: "Monitored Apps",
+                title: "Installed Apps",
                 value: "\(apps.count)",
                 icon: "app.badge.fill",
                 tint: .privraAppsTint
@@ -187,7 +218,9 @@ struct DashboardView: View {
 
             DashboardStatCard(
                 title: "High Risk Perms",
-                value: "\(permissions.filter { $0.riskLevel == PrivacyRisk.high.rawValue && $0.isAllowed }.count)",
+                value: scanCoordinator.lastScanReadTCC
+                    ? "\(scanCoordinator.grantsReadThisScan(from: permissions).filter { $0.risk == .high && $0.isAllowed }.count)"
+                    : "—",
                 icon: "exclamationmark.shield.fill",
                 tint: .privraHighRisk
             )
@@ -214,13 +247,12 @@ struct DashboardView: View {
 
                 Spacer()
 
-                Text("LIVE")
+                Text("Template")
                     .font(.privraFootnote)
-                    .tracking(1.0)
-                    .foregroundStyle(Color.privraAccent)
+                    .foregroundStyle(Color.privraSecondaryText)
                     .padding(.horizontal, PrivraSpacing.sm)
                     .padding(.vertical, 2)
-                    .background(Color.privraAccent.opacity(0.15))
+                    .background(Color.privraBackground)
                     .clipShape(Capsule())
             }
 
@@ -252,7 +284,7 @@ struct DashboardView: View {
             if recentEvents.isEmpty {
                 EmptyStateView(
                     title: "No Recent Events",
-                    subtitle: "Your system activity will appear here.",
+                    subtitle: "Events this app records will appear here. Sample rows are labeled.",
                     systemImage: "clock.fill"
                 )
                 .frame(maxWidth: .infinity)
@@ -291,11 +323,23 @@ struct DashboardView: View {
     }
 
     private func generateAIBriefing() {
-        let explainer = TemplateExplainer.shared
-        if let highRiskPerm = permissions.first(where: { $0.riskLevel == PrivacyRisk.high.rawValue }) {
-            aiBriefing = explainer.explainPermission(service: highRiskPerm.tccService, appName: highRiskPerm.app?.name ?? "An app")
-        } else {
-            aiBriefing = "Your system privacy posture is strong. All high-risk permissions (Camera, Microphone, Full Disk Access) are currently monitored and within normal operating parameters."
+        switch scoreState {
+        case .notScanned:
+            aiBriefing = "Not scanned. No privacy score is available until a permission scan reads this Mac."
+        case .scanNotRead:
+            aiBriefing = "This scan was not read. Full Disk Access is required to read the TCC database. No grants from this Mac are shown."
+        case .noGrantsRecorded(let scannedAt):
+            aiBriefing = "The TCC database was read at \(scannedAt.formatted(date: .omitted, time: .shortened)). No permission grants were recorded."
+        case .scored(_, let citation, _):
+            let readGrants = scanCoordinator.grantsReadThisScan(from: permissions)
+            if let highRiskPerm = readGrants.first(where: { $0.risk == .high && $0.isAllowed }) {
+                aiBriefing = TemplateExplainer.shared.explainPermission(
+                    service: highRiskPerm.tccService,
+                    appName: highRiskPerm.app?.name ?? "An app"
+                ) + " " + citation + "."
+            } else {
+                aiBriefing = citation + ". This is a template note about grants read in the latest scan, not continuous monitoring."
+            }
         }
     }
 }
@@ -352,9 +396,14 @@ private struct RecentEventRow: View {
                 .clipShape(Circle())
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(event.title)
-                    .font(.privraBody)
-                    .foregroundStyle(Color.privraText)
+                HStack(spacing: PrivraSpacing.sm) {
+                    Text(event.title)
+                        .font(.privraBody)
+                        .foregroundStyle(Color.privraText)
+                    if RecordedSample.isSampleTitle(event.title) {
+                        SampleBadge()
+                    }
+                }
 
                 if !event.detail.isEmpty {
                     Text(event.detail)

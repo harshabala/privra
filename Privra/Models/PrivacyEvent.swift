@@ -1,6 +1,23 @@
 import SwiftData
 import Foundation
 
+enum RecordedSample {
+    static let titlePrefix = "Sample: "
+    static let detailPrefix = "Sample data, not from this Mac. "
+
+    static func isSampleTitle(_ title: String) -> Bool {
+        title.hasPrefix(titlePrefix)
+    }
+
+    static func markedTitle(_ title: String) -> String {
+        isSampleTitle(title) ? title : titlePrefix + title
+    }
+
+    static func markedDetail(_ detail: String) -> String {
+        detail.hasPrefix(detailPrefix) ? detail : detailPrefix + detail
+    }
+}
+
 enum EventType: String, Codable, CaseIterable {
     case appLaunched = "App Launched"
     case appInstalled = "App Installed"

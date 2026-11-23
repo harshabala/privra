@@ -50,9 +50,9 @@ struct ContentView: View {
         case .timeline:
             TimelineView()
         case .network:
-            SectionPlaceholderView(route: .network)
+            NetworkView()
         case .files:
-            SectionPlaceholderView(route: .files)
+            FilesView()
         case .settings:
             SettingsView()
         }

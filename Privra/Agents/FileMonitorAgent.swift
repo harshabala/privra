@@ -197,8 +197,8 @@ final class FileMonitorAgent: ObservableObject {
             
             let event = PrivacyEvent(
                 type: .fileAccess,
-                title: fileName,
-                detail: sample.path,
+                title: RecordedSample.markedTitle(fileName),
+                detail: RecordedSample.markedDetail(sample.path),
                 severity: sample.risk,
                 appName: matchedApp?.name ?? sample.proc,
                 appBundleId: matchedApp?.bundleId ?? sample.bundle

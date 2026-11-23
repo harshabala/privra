@@ -79,7 +79,7 @@ final class NetworkMonitorAgent: ObservableObject {
     
     @discardableResult
     func runMonitor() async -> [NetworkEvent] {
-        seedInitialSampleEventsIfNeeded()
+        refreshStoredEventCount()
         
         let connections = await executeLsofScan()
         let processedEvents = processAndStoreConnections(connections)
@@ -339,68 +339,7 @@ final class NetworkMonitorAgent: ObservableObject {
         return nil
     }
     
-    // MARK: - Sample Seeding for Rich UI
-    
-    private func seedInitialSampleEventsIfNeeded() {
-        let currentEvents = PrivacyKnowledgeGraph.shared.recentNetworkEvents(limit: 50)
-        guard currentEvents.count < 8 else {
-            for event in currentEvents {
-                if metadata(for: event.id) == nil {
-                    let pid = abs(event.appName.hashValue % 8000) + 1000
-                    let isHttps = event.domain.contains("443") || event.extractedPort == "443" || event.trackerCategory != nil
-                    let proto = isHttps ? "HTTPS (TCP)" : "TCP"
-                    let meta = NetworkConnectionMetadata(
-                        processId: pid,
-                        protocolType: proto,
-                        connectionState: "ESTABLISHED",
-                        localAddress: "192.168.1.105:\(Int.random(in: 50000...65000))"
-                    )
-                    setMetadata(meta, for: event.id)
-                }
-            }
-            activeConnectionsCount = currentEvents.count
-            return
-        }
-        
-        let samples: [(appName: String, bundleId: String, domain: String, ipAndPort: String, category: String?, isBlocked: Bool, pid: Int, proto: String)] = [
-            ("Safari", "com.apple.Safari", "google-analytics.com", "142.250.190.46:443", "Analytics", true, 1204, "HTTPS (TCP)"),
-            ("Google Chrome", "com.google.Chrome", "mixpanel.com", "104.16.24.35:443", "Analytics", true, 2310, "HTTPS (TCP)"),
-            ("Slack", "com.tinyspeck.slackmacgap", "segment.io", "52.85.12.44:443", "Analytics", false, 1842, "HTTPS (TCP)"),
-            ("Zoom", "com.zoom.us", "crashlytics.com", "172.217.16.14:443", "Crash Reporting", false, 3105, "HTTPS (TCP)"),
-            ("Mail", "com.apple.mail", "imap.mail.me.com", "17.250.20.11:993", nil, false, 890, "IMAPS (TCP)"),
-            ("Safari", "com.apple.Safari", "doubleclick.net", "142.250.180.14:443", "Advertising", true, 1204, "HTTPS (TCP)"),
-            ("Spotify", "com.spotify.client", "apptigent.com", "34.120.45.19:443", "Telemetry", false, 4120, "HTTPS (TCP)"),
-            ("Discord", "com.hnc.Discord", "gateway.discord.gg", "162.159.135.232:443", nil, false, 5012, "WSS (TCP)"),
-            ("Google Chrome", "com.google.Chrome", "graph.facebook.com", "157.240.22.35:443", "Social Tracker", true, 2310, "HTTPS (TCP)"),
-            ("Dropbox", "com.getdropbox.dropbox", "api.dropboxapi.com", "162.125.6.18:443", nil, false, 912, "HTTPS (TCP)"),
-            ("Safari", "com.apple.Safari", "sentry.io", "35.190.26.183:443", "Crash Reporting", false, 1204, "HTTPS (TCP)"),
-            ("Slack", "com.tinyspeck.slackmacgap", "wss-primary.slack.com", "54.230.120.45:443", nil, false, 1842, "WSS (TCP)")
-        ]
-        
-        for (i, sample) in samples.enumerated() {
-            let event = NetworkEvent(
-                appName: sample.appName,
-                appBundleId: sample.bundleId,
-                domain: sample.domain,
-                isBlocked: sample.isBlocked
-            )
-            event.ipAddress = sample.ipAndPort
-            event.bytesOut = Int64.random(in: 1200...15000)
-            event.bytesIn = Int64.random(in: 3400...85000)
-            event.trackerCategory = sample.category
-            event.timestamp = Date().addingTimeInterval(-Double(i * 180 + 30))
-            
-            PrivacyKnowledgeGraph.shared.addNetworkEvent(event)
-            
-            let meta = NetworkConnectionMetadata(
-                processId: sample.pid,
-                protocolType: sample.proto,
-                connectionState: "ESTABLISHED",
-                localAddress: "192.168.1.105:\(50000 + i * 123)"
-            )
-            setMetadata(meta, for: event.id)
-        }
-        
+    private func refreshStoredEventCount() {
         activeConnectionsCount = PrivacyKnowledgeGraph.shared.recentNetworkEvents(limit: 500).count
     }
 }

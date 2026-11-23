@@ -103,7 +103,13 @@ struct TimelineView: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
                     Text(event.title).font(.privraTitle).foregroundStyle(Color.privraText)
+                    if RecordedSample.isSampleTitle(event.title) {
+                        SampleBadge()
+                    }
                     Spacer()
+                    Text(event.risk.label + " risk")
+                        .font(.privraCaption)
+                        .foregroundStyle(event.risk == .high ? Color.privraHighRisk : (event.risk == .medium ? Color.privraMediumRisk : Color.privraAccent))
                     Text(event.timestamp, style: .time).font(.privraCaption).monospacedDigit().foregroundStyle(Color.privraSecondaryText)
                 }
                 Text(event.detail).font(.privraBody).foregroundStyle(Color.privraSecondaryText)

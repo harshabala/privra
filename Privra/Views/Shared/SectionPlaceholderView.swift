@@ -56,7 +56,7 @@ struct SectionPlaceholderView: View {
                     HStack(spacing: PrivraSpacing.xs) {
                         Image(systemName: "sparkles")
                             .font(.system(size: 13))
-                        Text("Coming in Phase 2")
+                        Text("Not in this build")
                             .font(.privraCaption)
                     }
                     .foregroundStyle(route.color)
@@ -71,7 +71,7 @@ struct SectionPlaceholderView: View {
 
                     // Feature preview cards
                     VStack(alignment: .leading, spacing: PrivraSpacing.sm) {
-                        Text("What's coming")
+                        Text("Not included")
                             .font(.privraCaption)
                             .foregroundStyle(Color.privraSecondaryText)
                             .frame(maxWidth: .infinity, alignment: .leading)

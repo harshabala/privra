@@ -12,6 +12,8 @@ import SwiftUI
 struct PermissionsView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var graph = PrivacyKnowledgeGraph.shared
+    @ObservedObject private var scanCoordinator = ScanCoordinator.shared
+    @ObservedObject private var permissionsAgent = PermissionsAgent.shared
     @State private var permissions: [PermissionRecord] = []
     @State private var selectedCategory: String = "All"
     @State private var expandedPermissionId: UUID?
@@ -19,10 +21,14 @@ struct PermissionsView: View {
     
     let categories = ["All", "High Risk", "Camera", "Microphone", "Full Disk Access", "Accessibility"]
     
+    var visiblePermissions: [PermissionRecord] {
+        scanCoordinator.grantsReadThisScan(from: permissions)
+    }
+
     var filteredPermissions: [PermissionRecord] {
-        if selectedCategory == "All" { return permissions }
-        if selectedCategory == "High Risk" { return permissions.filter { $0.riskLevel == PrivacyRisk.high.rawValue } }
-        return permissions.filter { $0.friendlyName.localizedCaseInsensitiveContains(selectedCategory) }
+        if selectedCategory == "All" { return visiblePermissions }
+        if selectedCategory == "High Risk" { return visiblePermissions.filter { $0.riskLevel == PrivacyRisk.high.rawValue } }
+        return visiblePermissions.filter { $0.friendlyName.localizedCaseInsensitiveContains(selectedCategory) }
     }
     
     var body: some View {
@@ -70,12 +76,26 @@ struct PermissionsView: View {
                 .padding(.horizontal)
             }
             .padding(.bottom)
+
+            if scanCoordinator.hasAttemptedScan && !permissionsAgent.lastScanReadTCC {
+                Text("This scan was not read. Full Disk Access is required. No grants from this Mac are shown.")
+                    .font(.privraBody)
+                    .foregroundStyle(Color.privraText)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(PrivraSpacing.md)
+                    .background(Color.privraSurface)
+                    .clipShape(RoundedRectangle(cornerRadius: PrivraRadius.sm, style: .continuous))
+                    .padding(.horizontal)
+                    .padding(.bottom, PrivraSpacing.sm)
+            }
             
             // Permissions List
             if filteredPermissions.isEmpty {
                 EmptyStateView(
                     title: "No Permissions Found",
-                    subtitle: "Click Scan Permissions to audit your macOS TCC database.",
+                    subtitle: scanCoordinator.hasAttemptedScan && !permissionsAgent.lastScanReadTCC
+                        ? "This scan was not read. Grant Full Disk Access, then scan again."
+                        : "Click Scan Permissions to read the TCC database. Without Full Disk Access, no grants are shown.",
                     systemImage: "lock.shield",
                     actionTitle: "Scan Permissions",
                     action: { scanPermissions() }
@@ -114,7 +134,8 @@ struct PermissionsView: View {
         VStack(alignment: .leading, spacing: PrivraSpacing.sm) {
             HStack {
                 Image(systemName: perm.risk.systemSymbol)
-                    .foregroundStyle(perm.risk == .high ? Color.privraHighRisk : (perm.risk == .medium ? Color.privraMediumRisk : Color.privraLowRisk))
+                    .foregroundStyle(riskColor(perm.risk))
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading) {
                     Text(perm.friendlyName)
                         .font(.privraTitle)
@@ -124,12 +145,15 @@ struct PermissionsView: View {
                         .foregroundStyle(Color.privraSecondaryText)
                 }
                 Spacer()
-                Text(perm.isAllowed ? "Allowed" : "Revoked")
+                Text(perm.risk.label + " risk")
+                    .font(.privraCaption)
+                    .foregroundStyle(riskColor(perm.risk))
+                Text(perm.isAllowed ? "Allowed" : "Not allowed")
                     .font(.privraCaption)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
-                    .background(perm.isAllowed ? Color.privraHighRisk.opacity(0.2) : Color.privraLowRisk.opacity(0.2))
-                    .foregroundStyle(perm.isAllowed ? Color.privraHighRisk : Color.privraLowRisk)
+                    .background(Color.privraBackground)
+                    .foregroundStyle(Color.privraText)
                     .clipShape(Capsule())
             }
             
@@ -164,6 +188,14 @@ struct PermissionsView: View {
         .clipShape(RoundedRectangle(cornerRadius: PrivraRadius.md))
     }
     
+    private func riskColor(_ risk: PrivacyRisk) -> Color {
+        switch risk {
+        case .high: return .privraHighRisk
+        case .medium: return .privraMediumRisk
+        case .low: return .privraLowRisk
+        }
+    }
+
     private func refreshData() {
         permissions = graph.allPermissions()
     }
@@ -171,7 +203,7 @@ struct PermissionsView: View {
     private func scanPermissions() {
         Task {
             isScanning = true
-            _ = await PermissionsAgent.shared.scanPermissions()
+            await ScanCoordinator.shared.runScan()
             refreshData()
             isScanning = false
         }

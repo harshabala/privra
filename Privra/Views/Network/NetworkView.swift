@@ -66,9 +66,14 @@ struct NetworkView: View {
                 // Summary Stats Header
                 VStack(spacing: PrivraSpacing.md) {
                     HStack {
-                        Text("Network Monitor")
-                            .font(.privraLargeTitle)
-                            .foregroundStyle(Color.privraText)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Network")
+                                .font(.privraLargeTitle)
+                                .foregroundStyle(Color.privraText)
+                            Text("Connections from an lsof scan. Not a packet capture, and not leak detection.")
+                                .font(.privraCaption)
+                                .foregroundStyle(Color.privraSecondaryText)
+                        }
                         Spacer()
                         
                         Button(action: {
@@ -80,7 +85,7 @@ struct NetworkView: View {
                         }) {
                             HStack(spacing: PrivraSpacing.sm) {
                                 Image(systemName: monitor.isMonitoring ? "stop.circle.fill" : "play.circle.fill")
-                                Text(monitor.isMonitoring ? "Stop Monitoring" : "Start Monitoring")
+                                Text(monitor.isMonitoring ? "Stop connection scan" : "Start connection scan")
                             }
                         }
                         .buttonStyle(.borderedProminent)
@@ -108,7 +113,7 @@ struct NetworkView: View {
                     
                     HStack(spacing: PrivraSpacing.md) {
                         summaryCard(title: "Total Events", value: "\(events.count)", icon: "network", color: .privraAccent)
-                        summaryCard(title: "Active Connections", value: "\(monitor.activeConnectionsCount)", icon: "bolt.horizontal.circle.fill", color: .blue)
+                        summaryCard(title: "Stored rows", value: "\(monitor.activeConnectionsCount)", icon: "bolt.horizontal.circle.fill", color: .privraAccent)
                         summaryCard(title: "Flagged Trackers", value: "\(flaggedTrackersCount)", icon: "exclamationmark.triangle.fill", color: .privraHighRisk)
                     }
                 }
@@ -129,7 +134,7 @@ struct NetworkView: View {
                     Spacer()
                     EmptyStateView(
                         title: "No Network Events Found",
-                        subtitle: "Click Scan Now or Start Monitoring to capture network connections.",
+                        subtitle: "Scan Now reads current connections with lsof. Nothing is shown until that scan returns rows.",
                         systemImage: "wifi.slash",
                         actionTitle: "Scan Now",
                         action: { scanNetwork() }
@@ -325,7 +330,7 @@ struct NetworkEventInspectorView: View {
                                 .font(.privraHeadline)
                                 .foregroundStyle(Color.privraHighRisk)
                         }
-                        Text("This connection endpoint (\(event.domain.isEmpty ? event.extractedIP : event.domain)) has been identified as a known telemetry or analytics tracking destination (\(event.trackerCategory ?? "General Tracker")). Privra strongly advises monitoring or restricting background connections for this process.")
+                        Text("The domain matched a built-in name list (\(event.trackerCategory ?? "unspecified")). That is not a leak finding and not a malware verdict.")
                             .font(.privraBody)
                             .foregroundStyle(Color.privraText)
                     }
@@ -339,13 +344,14 @@ struct NetworkEventInspectorView: View {
                 } else {
                     VStack(alignment: .leading, spacing: PrivraSpacing.sm) {
                         HStack {
-                            Image(systemName: "checkmark.shield.fill")
-                                .foregroundStyle(Color.privraLowRisk)
-                            Text("Standard Connection")
+                            Image(systemName: "network")
+                                .foregroundStyle(Color.privraSecondaryText)
+                                .accessibilityHidden(true)
+                            Text("Not on the name list")
                                 .font(.privraHeadline)
-                                .foregroundStyle(Color.privraLowRisk)
+                                .foregroundStyle(Color.privraText)
                         }
-                        Text("No known tracking or malicious telemetry signatures were detected for this endpoint.")
+                        Text("This row is an lsof connection. It was not checked against a leak or malware list.")
                             .font(.privraBody)
                             .foregroundStyle(Color.privraSecondaryText)
                     }

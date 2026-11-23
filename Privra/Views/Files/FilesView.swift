@@ -57,10 +57,10 @@ struct FilesView: View {
             // Header & Refresh Button
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("File Access Monitor")
+                    Text("Files")
                         .font(.privraLargeTitle)
                         .foregroundStyle(Color.privraText)
-                    Text("Live monitoring of sensitive file activity across macOS directories.")
+                    Text("Recent modification times in a few folders. Process names are guessed from the file type. Sample rows are labeled. This is not a live access log.")
                         .font(.privraBody)
                         .foregroundStyle(Color.privraSecondaryText)
                 }
@@ -233,6 +233,9 @@ struct FilesView: View {
                     Text(event.appName.isEmpty ? "Unknown App" : event.appName)
                         .font(.privraHeadline)
                         .foregroundStyle(Color.privraText)
+                    if RecordedSample.isSampleTitle(event.title) {
+                        SampleBadge()
+                    }
                     
                     Text("•")
                         .foregroundStyle(Color.privraSecondaryText)

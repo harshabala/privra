@@ -25,9 +25,23 @@ final class ReportExporter {
         md += "Generated on: **\(dateString)**\n\n"
         
         md += "## Executive Summary\n\n"
-        md += "- **Privacy Score:** \(graph.privacyScore) / 100\n"
-        md += "- **Monitored Applications:** \(graph.appCount)\n"
-        md += "- **Recent High-Severity Alerts (24h):** \(graph.recentHighSeverityCount)\n\n"
+        let scoreState = ScanCoordinator.shared.scoreState(permissions: graph.allPermissions())
+        switch scoreState {
+        case .notScanned:
+            md += "- **Privacy Score:** Not scanned\n"
+        case .scanNotRead:
+            md += "- **Privacy Score:** Not scanned. The permission database was not read.\n"
+        case .noGrantsRecorded(let scannedAt):
+            md += "- **Privacy Score:** No grants recorded. Scanned \(formatter.string(from: scannedAt)).\n"
+        case .scored(let value, let citation, let scannedAt):
+            md += "- **Privacy Score:** \(value) / 100. \(citation). Scanned \(formatter.string(from: scannedAt)).\n"
+        }
+        md += "- **Installed apps:** \(graph.appCount)\n"
+        let cutoff = Date().addingTimeInterval(-86400)
+        let alerts = graph.recentEvents(limit: 1000).filter {
+            $0.timestamp >= cutoff && $0.risk == .high && !RecordedSample.isSampleTitle($0.title)
+        }.count
+        md += "- **Recent high-severity events, excluding samples (24h):** \(alerts)\n\n"
         
         let apps = graph.queryApps().sorted { $0.riskScore > $1.riskScore }
         md += "## Monitored Applications\n\n"
