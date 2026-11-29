@@ -72,3 +72,25 @@ Left as-is, and not loosened:
 Check: `swift test` in `Matching/` did not run. Command Line Tools Swift
 6.4.2 failed to compile the tests: `TestingMacros` plugin not found. Matching
 sources were not changed. The app target was not built. Not pushed.
+
+## 2026-11-29
+
+Branch `agent/north-star`. `9a0def2` was already on `origin/agent/north-star`.
+It was not reset.
+
+Check: `swift test` in `Matching/` — 2 passed, 0 failed. That does not build
+the app.
+
+`swift build` at the repo root failed. Command Line Tools Swift 6.4.2, SDK
+MacOSX27.2, has no `SwiftUIMacros` plugin (`State()` in `TimelineView.swift`).
+No Xcode.app is installed. The app was not launched. `@Model` was not removed.
+
+No other workstream can be finished without Xcode or the owner:
+
+- 0 needs a launch, onboarding, and a real inventory. Not done.
+- 1 needs the owner's ten most-used apps, checked by hand.
+- 2's local fixture already passes. No published source was chosen. No CVE id
+  was added. The app does not call the matcher.
+- 3–7 need a running app and the owner.
+
+Stopped. Score stays 3. Not pushed.

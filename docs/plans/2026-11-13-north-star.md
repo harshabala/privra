@@ -61,6 +61,9 @@ Missing:
   `SDKROOT` set to MacOSX26.sdk it fails because `SwiftDataMacros` is not in
   the Command Line Tools plugin path (`@Model` on `AppRecord`). The app was
   not launched. This is not a scoring point.
+- 2026-11-29: still not done. No Xcode.app. `swift build` at the repo root
+  failed: `SwiftUIMacros` plugin not found. `swift test` in `Matching/`
+  passed (2 tests). The app was not launched.
 
 ### 1. Version truth
 - For each installed app: installed version, latest available version, and where that came from.
