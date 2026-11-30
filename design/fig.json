@@ -1,0 +1,4 @@
+{"product": "Privra", "slug": "privra",
+ "roles": {"bg": "Color.privraBackground", "surface": "Color.privraSurface", "ink": "Color.privraText", "muted": "Color.privraSecondaryText",
+           "accent": "Color.privraAccent", "danger": "Color.privraHighRisk", "success": "Color.privraLowRisk"},
+ "screens": [], "states": []}
