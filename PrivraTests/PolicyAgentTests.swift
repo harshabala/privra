@@ -38,17 +38,17 @@ struct PolicyAgentTests {
         let perm = PermissionRecord(
             tccService: "kTCCServiceScreenCapture",
             friendlyName: "Screen Recording",
-            risk: .high,
-            isAllowed: true
+            isAllowed: true,
+            riskLevel: .high
         )
         
         let app = AppRecord(
             name: "UnknownApp",
             bundleId: "com.test.unknownapp",
             version: "1.0",
-            appPath: "/Applications/UnknownApp.app",
-            permissions: [perm]
+            appPath: "/Applications/UnknownApp.app"
         )
+        app.permissions = [perm]
         
         let record = await agent.fetchPolicy(for: app)
         #expect(record.summaryText?.contains("High-Risk Access: Screen Recording permission granted") == true)
