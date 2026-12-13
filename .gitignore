@@ -1,6 +1,45 @@
+# macOS
 .DS_Store
+
+# Swift / Xcode
 .build/
-*.xcuserstate
-xcuserdata/
+.swiftpm/
+build/
 DerivedData/
+xcuserdata/
+*.xcuserstate
 *.moved-aside
+*.xcarchive
+*.dmg
+*.ipa
+*.dSYM.zip
+*.dSYM/
+
+# Python (design/tools)
+.venv/
+__pycache__/
+*.pyc
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+
+# Logs
+*.log
+
+# Editors and local agent folders
+.idea/
+.vscode/
+.claude/
+.worktrees/
+.worktrees*/
+.aistudio/
+.superpowers/
+
+# Generated brand preview (see brand.md "Cleanup")
+.brand-preview/
