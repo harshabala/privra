@@ -49,13 +49,13 @@ final class NetworkMonitorAgent: ObservableObject {
         isMonitoring = true
         
         Task {
-            await runMonitor()
+            _ = await runMonitor()
         }
         
         monitoringTimer = Timer.scheduledTimer(withTimeInterval: 10.0, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
                 guard let self = self, self.isMonitoring else { return }
-                await self.runMonitor()
+                _ = await self.runMonitor()
             }
         }
     }

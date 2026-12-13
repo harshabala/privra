@@ -34,8 +34,12 @@ final class TimelineAgent: ObservableObject {
             object: nil,
             queue: .main
         ) { [weak self] notification in
+            // Extract Sendable values here; Notification itself is not Sendable.
+            guard let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
+                  let bundleId = app.bundleIdentifier,
+                  let name = app.localizedName else { return }
             Task { @MainActor [weak self] in
-                self?.handleAppLaunch(notification)
+                self?.handleAppLaunch(name: name, bundleId: bundleId)
             }
         }
     }
@@ -53,11 +57,7 @@ final class TimelineAgent: ObservableObject {
         recentEvents = PrivacyKnowledgeGraph.shared.recentEvents(limit: 200)
     }
     
-    private func handleAppLaunch(_ notification: Notification) {
-        guard let userInfo = notification.userInfo,
-              let app = userInfo[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
-              let bundleId = app.bundleIdentifier,
-              let name = app.localizedName else { return }
+    private func handleAppLaunch(name: String, bundleId: String) {
               
         let event = PrivacyEvent(
             type: .appLaunched,

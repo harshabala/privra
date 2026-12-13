@@ -27,7 +27,11 @@ final class FoundationModelsExplainer: ExplainerProtocol {
         
         let fallbackResult = await fallback.explain(permission: tccService)
         
-        if LocalLLMService.shared.isAvailable || await LocalLLMService.shared.checkAvailability() {
+        var llmAvailable = LocalLLMService.shared.isAvailable
+        if !llmAvailable {
+            llmAvailable = await LocalLLMService.shared.checkAvailability()
+        }
+        if llmAvailable {
             if let dynamicExplanation = await LocalLLMService.shared.explain(tccService: tccService, appName: "an application") {
                 return PermissionExplanation(
                     tccService: fallbackResult.tccService,
@@ -53,7 +57,11 @@ final class FoundationModelsExplainer: ExplainerProtocol {
         
         let fallbackResult = await fallback.summarizeApp(name: name, bundleId: bundleId, permissionServices: permissionServices, allowedPermissions: allowedPermissions)
         
-        if LocalLLMService.shared.isAvailable || await LocalLLMService.shared.checkAvailability() {
+        var llmAvailable = LocalLLMService.shared.isAvailable
+        if !llmAvailable {
+            llmAvailable = await LocalLLMService.shared.checkAvailability()
+        }
+        if llmAvailable {
             let servicesToExplain = allowedPermissions.isEmpty ? permissionServices : allowedPermissions
             if let firstService = servicesToExplain.first,
                let dynamicExplanation = await LocalLLMService.shared.explain(tccService: firstService, appName: name) {
