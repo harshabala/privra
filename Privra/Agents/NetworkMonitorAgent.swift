@@ -129,16 +129,14 @@ final class NetworkMonitorAgent: ObservableObject {
             let command = tokens[0]
             let pid = Int(tokens[1]) ?? 0
             
-            guard let protoIndex = tokens.firstIndex(where: { $0.uppercased() == "TCP" || $0.uppercased() == "UDP" || $0.uppercased().hasPrefix("IPV") }) else {
+            // lsof -i columns: COMMAND PID USER FD TYPE(IPv4/IPv6) DEVICE SIZE/OFF NODE(TCP/UDP) NAME [(STATE)].
+            // Anchor on the NODE protocol column; TYPE is followed by DEVICE, not the protocol.
+            guard let protoIndex = tokens.firstIndex(where: { $0.uppercased() == "TCP" || $0.uppercased() == "UDP" }) else {
                 continue
             }
-            
-            var connectionType = tokens[protoIndex].uppercased()
-            var nameIndex = protoIndex + 1
-            if connectionType.hasPrefix("IPV") && protoIndex + 1 < tokens.count {
-                connectionType = tokens[protoIndex + 1].uppercased()
-                nameIndex = protoIndex + 2
-            }
+
+            let connectionType = tokens[protoIndex].uppercased()
+            let nameIndex = protoIndex + 1
             guard nameIndex < tokens.count else { continue }
             
             let nameField = tokens[nameIndex]

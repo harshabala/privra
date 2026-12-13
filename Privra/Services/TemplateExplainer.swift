@@ -189,8 +189,8 @@ final class TemplateExplainer: ExplainerProtocol {
 
         let level: PermissionExplanation.RiskLevel
         switch score {
-        case 75...100: level = .high
-        case 40...74:  level = .medium
+        case 60...100: level = .high
+        case 40...59:  level = .medium
         default:       level = .low
         }
 
