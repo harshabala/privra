@@ -12,7 +12,7 @@ permissions:
 jobs:
   matching:
     name: Test PrivraMatching package
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -28,7 +28,7 @@ jobs:
 
   build:
     name: Build and Test Privra
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
       - name: Checkout Code
