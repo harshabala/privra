@@ -7,6 +7,14 @@ import Foundation
 struct AgentsTests {
     @Test func testAppInventoryAgentScan() async throws {
         let agent = AppInventoryAgent.shared
+        // The agent is a shared singleton and other suites (e.g. ScanCoordinatorTests)
+        // run in parallel and may be mid-scan. Wait for any in-flight scan to finish
+        // so this test starts from an idle agent.
+        var waited = 0
+        while agent.isScanning && waited < 600 {
+            try await Task.sleep(for: .milliseconds(500))
+            waited += 1
+        }
         #expect(agent.isScanning == false)
         
         let apps = await agent.scanInstalledApps()

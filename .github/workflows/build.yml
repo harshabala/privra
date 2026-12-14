@@ -6,22 +6,49 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
+  matching:
+    name: Test PrivraMatching package
+    runs-on: macos-26
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Xcode (latest stable)
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Run swift test (Matching/)
+        working-directory: Matching
+        run: swift test
+
   build:
     name: Build and Test Privra
-    runs-on: macos-14
+    runs-on: macos-26
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup Xcode 16
-        uses: maxim-loekito/setup-xcode@v1
+      - name: Setup Xcode (latest stable)
+        uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '16'
+          xcode-version: latest-stable
+
+      - name: Regenerate Xcode project from project.yml
+        run: |
+          brew install xcodegen
+          xcodegen generate
 
       - name: Run Tests
-        run: xcodebuild test -project Privra.xcodeproj -scheme Privra -destination 'platform=macOS'
+        run: |
+          xcodebuild test -project Privra.xcodeproj -scheme Privra \
+            -destination 'platform=macOS' \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
 
       - name: Create Archive & DMG Installer
         run: ./scripts/build_dmg.sh

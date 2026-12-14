@@ -1,6 +1,7 @@
 import Testing
 @testable import Privra
 
+@MainActor
 struct ExplainerTests {
     let explainer = TemplateExplainer.shared
 
